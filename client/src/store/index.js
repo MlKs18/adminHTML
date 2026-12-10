@@ -2,6 +2,7 @@ import { createApp } from 'vue'
 import { createStore} from 'vuex';
 import categoryModule from './modules/category';
 import userModule from './modules/user';
+import authModule from './modules/auth';
 
 export const store = createStore({
   // Корневое состояние
@@ -24,6 +25,9 @@ export const store = createStore({
   // Регистрируем модули
   modules: {
     category: categoryModule,
-    users: userModule
+    users: userModule,
+    auth: authModule,
   },
+
+  
 });

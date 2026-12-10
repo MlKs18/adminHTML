@@ -8,6 +8,7 @@ use App\Services\UserServices;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
@@ -16,58 +17,55 @@ class AuthController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|min:2',
             'email' => 'required|string|email|unique:users',
-            'password' => ['required','min:1']
+            'password' => ['required','min:1'],
+            'remember' => 'boolean',
+
         ]);
+
         if ($validator->fails()) {
             return response()->json([
                 'errors' => $validator->errors(),
             ], 422);
         }
         $user = User::create([
-            'name' => $request->email,
+            'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+
         ]);
+        Auth::login($user);
+
+        $request->session()->regenerate();
         return response()->json([
             'status' => true,
-            'token' => $user->createToken('API')->plainTextToken,
+
             'user'=>new UserResourse($user),
             'message' => 'Успешное регистрация пользователя'
         ]);
-    }
 
-    /**
-     * @OA\Post(
-     *     summary="Login User",
-     *     path="/api/login",
-     *     tags={"Login"},
-     *     @OA\Parameter(
-     *          name="email",
-     *          in="query",
-     *          required=true,
-     *          @OA\Schema(
-     *              type="string"
-     *          )
-     *     ),
-     *     @OA\Parameter(
-     *          name="password",
-     *          in="query",
-     *          required=true,
-     *          @OA\Schema(
-     *              type="string"
-     *          )
-     *     ),
-     *     @OA\Response(response=200, description="Success",
-     *     @OA\MediaType(mediaType="application/json",)),
-     *     @OA\Response(response=400,description="Bad Request"),
-     *     @OA\Response(response=404,description="not found"),
-     *     @OA\Response(response=403,description="Forbidden")
-     * )
-     */
+    }
+    public function logout(Request $request)
+        {
+            // 1. Выходим из системы (очищаем состояние аутентификации)
+            Auth::guard('web')->logout();
+
+            // 2. Инвалидируем текущую сессию (удаляем все данные сессии)
+            $request->session()->invalidate();
+
+            // 3. Генерируем новый CSRF-токен (для безопасности)
+            $request->session()->regenerateToken();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Вы успешно вышли из системы'
+            ]);
+        }
+
     public function login(Request $request)
     {
 
         $validator = Validator::make($request->all(), [
+            'remember' => 'boolean',
             'email' => 'required|string|email',
             'password' => ['required']
         ]);
@@ -77,46 +75,23 @@ class AuthController extends Controller
             ], 422);
         }
         $user = User::where('email',$request->email)->first();
-        if ($user->email_verified_at === null) {
-            UserServices::app($user)->generateVerificationCode($user);
+        $credentials = $request->only('email', 'password');
+        $remember = $request->boolean('remember'); // Получаем флаг
 
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Email not verified. Verification code sent to your email.'
-            ], 403);
-        }
-        if(!$user || !Hash::check($request->password,$user->password)){
-            return response()->json([
-                'message' => 'Invalid Credentials'
-            ],401);
+        if (!Auth::attempt($credentials, $remember)) {
+            return response()->json(['message' => 'Invalid Credentials'], 401);
         }
 
-        $token = $user->createToken($user->name.'-AuthToken')->plainTextToken;
-        return response()->json([
-            'access_token' => $token,
-        ]);
-    }
-
-    /**
-     * @OA\Post(
-     *     summary="Logout User",
-     *     path="/api/logout",
-     *     tags={"Logout"},
-     *     security={{"bearerAuth":{}}},
-     *     @OA\Response(response=200, description="Success",
-     *     @OA\MediaType(mediaType="application/json",)),
-     *     @OA\Response(response=400,description="Bad Request"),
-     *     @OA\Response(response=404,description="not found"),
-     *     @OA\Response(response=403,description="Forbidden")
-     * )
-     */
-    public function logout()
-    {
-        auth()->user()->tokens()->delete();
+        $request->session()->regenerate();
 
         return response()->json([
-            "message"=>"logged out"
+            'status' => true,
+            'user' => new UserResourse(Auth::user()),
+            'message' => 'Login successful'
         ]);
+
     }
+
+
 
 }

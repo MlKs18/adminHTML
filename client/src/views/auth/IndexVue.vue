@@ -1,9 +1,29 @@
 <script setup>
 import { ref } from 'vue';
+import { useStore } from 'vuex';
+
+const store = useStore();
+const form = ref({
+  remember:true,
+  name: null,
+  email: null,
+  password: null,
+})
+
 const isLogin= ref(true)
+
+const register = () => {
+  store.dispatch('auth/register', form.value);
+}
+
 const setActive=(param)=> {
     isLogin.value = param
 }
+const login = () => {
+  store.dispatch('auth/login', form.value);
+}
+
+
 </script>
 <template>
   <div class="auth-container">
@@ -21,23 +41,25 @@ const setActive=(param)=> {
       :class="!isLogin?'active':''"
       @click="setActive(false)"
       data-tab="register">Регистрация</button>
-      <div class="tab-indicator" id="indicator"></div>
+      <div class="tab-indicator" id="indicator" :class="!isLogin?'right':''">
+      </div>
 
     </div>
 
     <div class="auth-body">
 
       <!-- Форма входа -->
-      <form class="form active" id="login-form" novalidate>
+      <form class="form" id="login-form" novalidate :class="isLogin?'active':''">
         <div class="form-group">
           <label for="login-email">Email</label>
-          <input type="email" id="login-email" placeholder="you@example.com" required>
+          <input type="email" id="login-email" placeholder="you@example.com" required v-model="form.email">
           <span class="error-text">Введите корректный email</span>
+          
         </div>
 
         <div class="form-group">
           <label for="login-password">Пароль</label>
-          <input type="password" id="login-password" placeholder="••••••••" required>
+          <input type="password" id="login-password" placeholder="••••••••" required v-model="form.password">
           <span class="error-text">Введите пароль</span>
         </div>
 
@@ -49,7 +71,7 @@ const setActive=(param)=> {
           <a href="#" class="link">Забыли пароль?</a>
         </div>
 
-        <button type="submit" class="btn-primary">Войти</button>
+        <button @click.prevent="login" class="btn-primary">Войти</button>
 
         <div class="divider"><span>или войдите через</span></div>
 
@@ -74,30 +96,26 @@ const setActive=(param)=> {
       </form>
 
       <!-- Форма регистрации -->
-      <form class="form" id="register-form" novalidate>
+      <form class="form" id="register-form" novalidate :class="!isLogin?'active':''">
         <div class="form-group">
           <label for="reg-name">Имя</label>
-          <input type="text" id="reg-name" placeholder="Иван Иванов" required>
+          <input type="text" id="reg-name" placeholder="Иван Иванов" required v-model="form.name">
           <span class="error-text">Введите имя</span>
         </div>
 
         <div class="form-group">
           <label for="reg-email">Email</label>
-          <input type="email" id="reg-email" placeholder="you@example.com" required>
+          <input type="email" id="reg-email" placeholder="you@example.com" required v-model="form.email">
           <span class="error-text">Введите корректный email</span>
         </div>
 
         <div class="form-group">
           <label for="reg-password">Пароль</label>
-          <input type="password" id="reg-password" placeholder="Минимум 8 символов" required>
+          <input type="password" id="reg-password" placeholder="Минимум 8 символов" required v-model="form.password">
           <span class="error-text">Пароль должен содержать минимум 8 символов</span>
         </div>
 
-        <div class="form-group">
-          <label for="reg-confirm">Подтвердите пароль</label>
-          <input type="password" id="reg-confirm" placeholder="Повторите пароль" required>
-          <span class="error-text">Пароли не совпадают</span>
-        </div>
+  
 
         <div class="form-options">
           <label class="checkbox-label">
@@ -106,7 +124,7 @@ const setActive=(param)=> {
           </label>
         </div>
 
-        <button type="submit" class="btn-primary">Создать аккаунт</button>
+        <button @click.prevent="register" class="btn-primary">Создать аккаунт</button>
 
         <div class="divider"><span>или зарегистрируйтесь через</span></div>
 
@@ -151,6 +169,7 @@ const setActive=(param)=> {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   overflow: hidden;
   animation: fadeIn 0.5s ease;
+  margin-top: 50px;
 }
 
 @keyframes fadeIn {

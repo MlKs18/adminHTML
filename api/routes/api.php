@@ -4,9 +4,17 @@ use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-//Route::get('/user', function (Request $request) {
-    //return $request->user();
-//})->middleware('auth:sanctum');
+Route::middleware("auth:sanctum")-> group(function () {
+    Route::get('/userTest', function (Request $request) {
+        return $request->user();
+    });
+    Route::post('/auth/logout', [\App\Http\Controllers\AuthController::class, 'logout']);
+});
+
+
+Route::get('/userTest', function (Request $request) {
+    return $request->user();
+})->middleware('auth:sanctum');
 Route::get('/test', function (Request $request) {
     return "Hello test";
 });
@@ -37,6 +45,8 @@ Route::prefix("product")-> group(function () {
 
 Route::prefix("auth")-> group(function () {
     Route::post('/register', [\App\Http\Controllers\AuthController::class, 'register']);
+    Route::post('/login', [\App\Http\Controllers\AuthController::class, 'login']);
 })->name("auth");
  Route::get('/test', [\App\Http\Controllers\TestController::class, 'index']);
  Route::get('/test/learn', [\App\Http\Controllers\TestController::class, 'learn']);
+
