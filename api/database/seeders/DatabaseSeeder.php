@@ -8,6 +8,8 @@ use Illuminate\Database\Seeder;
 use Database\Seeders\CategorySeeder;
 use Database\Seeders\ProductSeeder;
 use Illuminate\Support\Facades\Hash;
+use Database\Seeders\PermisissionsSeeder;
+use Database\Seeders\RoleSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -34,8 +36,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
 
             CategorySeeder::class,
-            ProductSeeder::class
-
+            ProductSeeder::class,
+            PermissionSeeder::class,
+            RoleSeeder::class,
         ]);
     }
 }

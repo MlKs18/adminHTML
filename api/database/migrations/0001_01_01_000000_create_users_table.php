@@ -19,6 +19,9 @@ return new class extends Migration
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();
+            $table->foreignId('role_id')
+                  ->default(3) // Необязательно: роль по умолчанию (например, 'user')
+                  ->constrained('roles'); // Создаст внешний ключ на таблицу `roles`
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
