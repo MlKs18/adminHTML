@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Permission;
 use Illuminate\Database\Seeder;
-use App/Models/Permissions;
 
-class PermisissionsSeeder extends Seeder
+
+class PermissionSeeder extends Seeder
 {
     /**
      * Run the database seeds.
