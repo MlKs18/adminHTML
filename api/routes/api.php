@@ -15,9 +15,7 @@ Route::middleware("auth:sanctum")-> group(function () {
 Route::get('/userTest', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
-Route::get('/test', function (Request $request) {
-    return "Hello test";
-});
+
 
 Route::prefix("user")-> group(function () {
     Route::get('/', [\App\Http\Controllers\UserController::class, 'index']);
