@@ -1,13 +1,14 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
 
-import { PRIVATE_ROUTS_VALUE } from '@/enums';
+import { PRIVATE_ROUTS_VALUE, PUBLIC_ROUTS_VALUE } from '@/enums';
+import FrontRightMenu from '@/components/header/FrontRightMenu.vue';
 </script>
 
 <template>
  <header class="header">
       <div class="container header__inner">
-        <a href="#" class="logo">Shop<span>.</span>Ru</a>
+        <RouterLink class="logo" :to="PUBLIC_ROUTS_VALUE.home">Shop<span>.</span>Ru</RouterLink>
 
         <nav class="nav">
           <a href="#" class="nav__link nav__link--active">Главная</a>
@@ -16,36 +17,7 @@ import { PRIVATE_ROUTS_VALUE } from '@/enums';
           <a href="#" class="nav__link">Блог</a>
           <a href="#" class="nav__link">О нас</a>
         </nav>
-
-        <div class="header__actions">
-          <button class="icon-btn" aria-label="Поиск">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"/>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-          </button>
-
-          <button class="icon-btn" aria-label="Избранное">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>
-            </svg>
-          </button>
-
-          <button class="icon-btn" aria-label="Корзина">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="9" cy="21" r="1"/>
-              <circle cx="20" cy="21" r="1"/>
-              <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
-            </svg>
-            <span class="badge">3</span>
-          </button>
-
-          <button class="burger" aria-label="Меню">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
+        <FrontRightMenu/>
       </div>
     </header>
     <RouterLink class="linkAdmin" :to="PRIVATE_ROUTS_VALUE.dashboard">Adminka</RouterLink>

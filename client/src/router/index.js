@@ -21,32 +21,33 @@ const router = createRouter({
       path: PRIVATE_ROUTS_VALUE.dashboard,
       name: 'dasboard',
       component: DashboardVue,
-      meta: { layout: AdminLayouts }
+      meta: { layout: AdminLayouts, requiresAuth:true}
     },
+
     {
       path: PRIVATE_ROUTS_VALUE.users,
       name: 'users',
       component: AdminUsers,
-      meta: { layout: AdminLayouts }
+      meta: { layout: AdminLayouts, requiresAuth:true }
     },
     {
       path: PRIVATE_ROUTS_VALUE.categories,
       name: 'adminCategories',
       component: IndexVue,
-      meta: { layout: AdminLayouts }
+      meta: { layout: AdminLayouts, requiresAuth:true }
     },
 
     {
       path: PRIVATE_ROUTS_VALUE.editUsers+"/:id",
       name: 'editUser',
       component: EditUser,
-      meta: { layout: AdminLayouts }
+      meta: { layout: AdminLayouts, requiresAuth:true}
     },
     {
       path: PRIVATE_ROUTS_VALUE.categories+"/:id",
       name: 'editAdminCategory',
       component: EditVue,
-      meta: { layout: AdminLayouts }
+      meta: { layout: AdminLayouts, requiresAuth:true}
     },
     {
       path: PUBLIC_ROUTS_VALUE.home,
@@ -69,9 +70,10 @@ const router = createRouter({
       component: ProductItemFront
     },
     {
-      path: PUBLIC_ROUTS_VALUE.curt,
+      path: PRIVATE_ROUTS_VALUE.curt,
       name: 'curt',
-      component: CurtVue
+      component: CurtVue,
+      meta: { requiresAuth:true}
     },
 
     {
@@ -87,7 +89,7 @@ const router = createRouter({
       path: PUBLIC_ROUTS_VALUE.auth,
       name: 'auth',
       component: () => import('../views/auth/IndexVue.vue'),
-      meta: { layout: AuthLayouts }
+      meta: { layout: AuthLayouts, isLogin:true}
     },
     {
     path: PUBLIC_ROUTS_VALUE.test,

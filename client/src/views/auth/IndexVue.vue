@@ -1,8 +1,13 @@
 <script setup>
 import { ref } from 'vue';
 import { useStore } from 'vuex';
+import { useRouter } from 'vue-router';
+import { computed, watch } from 'vue';
 
+
+const router = useRouter();
 const store = useStore();
+const user = computed(() => store.getters['auth/getUser']);
 const form = ref({
   remember:true,
   name: null,
@@ -23,6 +28,19 @@ const login = () => {
   store.dispatch('auth/login', form.value);
 }
 
+watch(
+    () => user.value,
+    (newVal, oldVal) => {
+      console.log(newVal, oldVal)
+      if (newVal ) {
+        router.push({ name: 'home' });
+       
+
+      }
+
+    },
+    {deep: true}
+);
 
 </script>
 <template>

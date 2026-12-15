@@ -5,22 +5,20 @@ import axios from 'axios';
 axios.defaults.withCredentials = true;
 axios.defaults.withXSRFToken = true;
 
+
+
 const authModule = {
   namespaced: true,
 
   state: () => ({
-    items: [],
-    item: null,
+    user: null,
     errorMsg: {}
 
   }),
 
   getters: {
-     getItem(state) {
-      return state.item;
-    },
-    getItems(state) {
-      return state.items;
+    getUser(state) {
+      return state.user
     },
     getErrorMsg(state) {
       return state.errorMsg
@@ -28,12 +26,12 @@ const authModule = {
   },
 
   mutations: {
-    setItem(state, item) {
-      state.item = item;
+
+    setUser(state, user) {
+      state.user = user
     },
-    setItems(state, items) {
-      state.items = items;
-    },
+
+
     setErrorMsg(state, data) {
     state.errorMsg = data;
   }
@@ -41,17 +39,29 @@ const authModule = {
   },
 
   actions: {
+    parseJson(toParse) {
+        return JSON.parse(toParse);
+      },
+
+    async checkUser({ commit }) {
+        const authInLocalStorage = localStorage.getItem("auth");
+        if (authInLocalStorage) {
+          const res = await this.dispatch("parseJson", authInLocalStorage);
+          commit("setUser", res);
+        }
+      },
+    setUser ({commit}, user) {
+      commit('setUser', user)
+    },
+
     async login({ commit }, data) {
       commit('setLoading', true, { root: true });
 
-
-  
       try {
         await axios.get(ROUTE_API.csrf);                    
         const loginResp = await axios.post(ROUTE_API.login, data);
-        console.log('Успешный логин:', loginResp.data);               
-        const userResp = await axios.get('/api/userTest');
-        console.log('Данные юзера:', userResp.data);
+        commit('setUser', loginResp.data.user);
+        localStorage.setItem("auth", JSON.stringify(loginResp.data.user));
       } catch (error) {
         console.error('Ошибка загрузки:', error);
      
