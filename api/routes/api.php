@@ -44,6 +44,7 @@ Route::prefix("product")-> group(function () {
 Route::prefix("auth")-> group(function () {
     Route::post('/register', [\App\Http\Controllers\AuthController::class, 'register']);
     Route::post('/login', [\App\Http\Controllers\AuthController::class, 'login']);
+    Route::post('/logout', [\App\Http\Controllers\AuthController::class, 'logout']);
 })->name("auth");
  Route::get('/test', [\App\Http\Controllers\TestController::class, 'index']);
  Route::get('/test/learn', [\App\Http\Controllers\TestController::class, 'learn']);

@@ -4,4 +4,5 @@ export const ROUTE_API={
     csrf: '/sanctum/csrf-cookie',
     login: '/api/auth/login',
     register: '/api/auth/register',
+    logout: '/api/auth/logout',
 }

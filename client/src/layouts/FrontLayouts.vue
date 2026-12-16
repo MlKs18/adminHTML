@@ -260,6 +260,7 @@ button {
   background-color: lightblue;
   color: white;
   font-weight: bold;
+  z-index: 99;
 }
 
 .footer {

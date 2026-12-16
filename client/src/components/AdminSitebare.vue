@@ -1,16 +1,21 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
-import  {PRIVATE_ROUTS_VALUE} from '@/enums'
+import  {PRIVATE_ROUTS_VALUE, PUBLIC_ROUTS_VALUE} from '@/enums'
+import { useStore } from 'vuex';
+import { computed } from 'vue';
+
+const store = useStore();
+const user = computed(() => store.getters['auth/getUser']);
+
 </script>
 
 <template>
 
     <aside class="sidebar" id="sidebar">
     <div class="sidebar__logo">
-      <span class="sidebar__logo-dot"></span>
-      Admin<span style="color:#3b82f6">Panel</span>
+     <RouterLink class="logo" :to="PUBLIC_ROUTS_VALUE.home">Shop<span>.</span>Ru</RouterLink>
     </div>
-
+   
     <nav class="sidebar__nav">
       <div class="sidebar__section">Главное</div>
 
@@ -57,8 +62,8 @@ import  {PRIVATE_ROUTS_VALUE} from '@/enums'
     <div class="sidebar__footer">
       <div class="avatar">АИ</div>
       <div>
-        <div class="sidebar__user-name">Алексей Иванов</div>
-        <div class="sidebar__user-role">Администратор</div>
+        <div class="sidebar__user-name">{{ user.name }}</div>
+        <div class="sidebar__user-role">{{ user.role.name }}</div>
       </div>
     </div>
   </aside>
@@ -68,6 +73,17 @@ import  {PRIVATE_ROUTS_VALUE} from '@/enums'
 </template>
 
 <style>
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.logo span {
+  color:  #2563eb;
+}
+
  .sidebar {
     background: var(--sidebar-bg);
     color: #cbd5e1;

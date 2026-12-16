@@ -13,6 +13,10 @@ const user = computed(() => store.getters['auth/getUser']);
 const goToCurt = (id) => {
   router.push({ name: 'curt' });
 };
+
+const logout = () => {
+   store.dispatch('auth/logout');
+}
 </script>
 
 <template>
@@ -33,7 +37,7 @@ const goToCurt = (id) => {
           <div class="profile" v-if="user">
             <img :src="'/src/assets/img/no-user.png'" width="20" height="20" class="profile-ava" alt="ava">
             <span>Petrow Leonid</span>
-            <button class="btn-logout">Logout</button>
+            <button class="btn-logout" @click="logout">Logout</button>
           </div>
 
           <RouterLink class="linkLogin" v-else :to="PUBLIC_ROUTS_VALUE.auth">Войти</RouterLink>

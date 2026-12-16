@@ -46,8 +46,6 @@ class AuthController extends Controller
     }
     public function logout(Request $request)
         {
-            // 1. Выходим из системы (очищаем состояние аутентификации)
-            Auth::guard('web')->logout();
 
             // 2. Инвалидируем текущую сессию (удаляем все данные сессии)
             $request->session()->invalidate();

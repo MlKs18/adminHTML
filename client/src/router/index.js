@@ -12,6 +12,7 @@ import CurtVue from "@/views/CurtVue.vue";
 import IndexVue from '@/views/admin/categories/IndexVue.vue'
 import EditVue from '@/views/admin/categories/EditVue.vue'
 import AuthLayouts from '@/layouts/AuthLayouts.vue'
+import { routeMiddleware } from '@/middleware/roles.js'
 
 
 const router = createRouter({
@@ -108,5 +109,7 @@ const router = createRouter({
     },
   ],
 })
+
+routeMiddleware(router);
 
 export default router

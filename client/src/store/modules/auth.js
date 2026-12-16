@@ -36,6 +36,22 @@ const authModule = {
   },
 
   actions: {
+    
+      async logout({ commit }) {
+      commit('setLoading', true, { root: true });
+
+      try {
+        const resp = await axios.post(ROUTE_API.logout);
+        commit('setUser', null);
+        localStorage.removeItem("auth");
+      } catch (error) {
+        console.error('Ошибка загрузки:', error);
+
+      } finally {
+      commit('setLoading', false, { root: true });
+      }
+    },
+
     async checkUser({ commit }) {
         const authInLocalStorage = localStorage.getItem("auth");
         if (authInLocalStorage) {
@@ -65,15 +81,15 @@ const authModule = {
     },
 
     async register({ commit },data) {
-      // Включаем глобальный loading через корневую мутацию
+     
       commit('setLoading', true, { root: true });
 
       try {
        await axios.get(ROUTE_API.csrf);
        const registerResp = await axios.post(ROUTE_API.register, data);
        console.log('Успешный логин:', registerResp.data);
-        const userResp = await axios.get('/api/userTest');
-        console.log('Данные юзера:', userResp.data);
+       commit('setUser', registerResp.data.user);
+       localStorage.setItem("auth", JSON.stringify(registerResp.data.user));
       } catch (error) {
         console.error('Ошибка загрузки:', error);
         // Можно добавить обработку ошибок (например, мутацию setError)
