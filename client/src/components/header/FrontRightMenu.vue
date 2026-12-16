@@ -33,6 +33,7 @@ const goToCurt = (id) => {
           <div class="profile" v-if="user">
             <img :src="'/src/assets/img/no-user.png'" width="20" height="20" class="profile-ava" alt="ava">
             <span>Petrow Leonid</span>
+            <button class="btn-logout">Logout</button>
           </div>
 
           <RouterLink class="linkLogin" v-else :to="PUBLIC_ROUTS_VALUE.auth">Войти</RouterLink>
@@ -116,7 +117,30 @@ const goToCurt = (id) => {
 .profile {
     outline: 2px solid red;
     display: flex;
+    position: relative;
+  cursor: pointer;
+}
 
+.btn-logout {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 22px;
+  border-radius: 10px;
+  padding: 5px 10px;
+  background-color: #1d4ed8;
+  color: #cccccc;
+  cursor: pointer;
+}
+
+.profile:hover .btn-logout {
+  display: block;
+}
+
+
+
+.btn-logout:hover {
+  background-color: #3b82f6;
 }
 
 .profile-ava {
