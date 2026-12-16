@@ -1,7 +1,7 @@
 <script setup>
 import { useRouter } from 'vue-router';
 import { useStore } from 'vuex';
-import { computed } from 'vue';
+import {computed, watch} from 'vue';
 import { PUBLIC_ROUTS_VALUE } from '@/enums';
 
 const router = useRouter();
@@ -12,12 +12,7 @@ const user = computed(() => store.getters['auth/getUser']);
 
 const goToCurt = (id) => {
   router.push({ name: 'curt' });
-
-
 };
-
-
-
 </script>
 
 <template>
@@ -36,14 +31,14 @@ const goToCurt = (id) => {
           </button>
 
           <div class="profile" v-if="user">
-            <img src="#" alt="ava">
+            <img :src="'/src/assets/img/no-user.png'" width="20" height="20" class="profile-ava" alt="ava">
             <span>Petrow Leonid</span>
           </div>
 
           <RouterLink class="linkLogin" v-else :to="PUBLIC_ROUTS_VALUE.auth">Войти</RouterLink>
 
           <button class="icon-btn" aria-label="Корзина" @click="goToCurt">
-            
+
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="9" cy="21" r="1"/>
               <circle cx="20" cy="21" r="1"/>
@@ -58,7 +53,7 @@ const goToCurt = (id) => {
             <span></span>
           </button>
         </div>
-  
+
 </template>
 
 <style scoped>
@@ -121,8 +116,13 @@ const goToCurt = (id) => {
 .profile {
     outline: 2px solid red;
     display: flex;
-    
+
 }
+
+.profile-ava {
+ border-radius: 50%;
+}
+
 
 .linkLogin {
     background-color: black;

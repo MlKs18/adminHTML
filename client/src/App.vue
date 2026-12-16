@@ -8,9 +8,9 @@ const store = useStore();
 
 
 const user = computed(() => store.getters['auth/getUser']);
-if(!user) {
+
+if(!user.value) {
     store.dispatch('auth/checkUser');
-    
 }
 const route = useRoute()
 const currentLayout = computed(() => route.meta.layout ?? FrontLayouts);
