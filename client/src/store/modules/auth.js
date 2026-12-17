@@ -11,7 +11,7 @@ const authModule = {
   namespaced: true,
 
   state: () => ({
-    user: null,
+    user: JSON.parse(localStorage.getItem('auth') || null),
     errorMsg: {}
 
   }),
@@ -36,7 +36,7 @@ const authModule = {
   },
 
   actions: {
-    
+
       async logout({ commit }) {
       commit('setLoading', true, { root: true });
 
@@ -81,7 +81,7 @@ const authModule = {
     },
 
     async register({ commit },data) {
-     
+
       commit('setLoading', true, { root: true });
 
       try {
