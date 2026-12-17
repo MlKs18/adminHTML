@@ -1,7 +1,7 @@
 
 import { ROUTE_API } from '@/enums/routeApi';
 import { errorMessages } from 'vue/compiler-sfc';
-
+import http from '@/plugins/axios';
 const userModule = {
   namespaced: true,
 

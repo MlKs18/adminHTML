@@ -13,8 +13,22 @@ class CategoryFactory extends Factory
     public function definition(): array
     {
         return [
-            'title'       => $this->faker->unique()->company(),
-            'description' => $this->faker->paragraphs(3, true),
+
         ];
     }
-}
+
+    public function configure(): static {
+        return $this->afterCreating(function (Category $category) {
+        $locales = array_keys(config('laravellocalization.supportedLocales'));
+
+                    foreach ($locales as $locale) {
+                        $category->translations()->create([
+                            'locale'      => $locale,
+                            'title'       => $this->faker->unique()->company(),
+                            'description' => $this->faker->paragraphs(3, true),
+                        ]);
+                    }
+                });
+            }
+
+    }

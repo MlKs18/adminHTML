@@ -1,4 +1,5 @@
 import { ROUTE_API } from '@/enums/routeApi';
+import http from '@/plugins/axios';
 
 const categoryModule = {
   namespaced: true,

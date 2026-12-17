@@ -3,6 +3,8 @@ import { createStore} from 'vuex';
 import categoryModule from './modules/category';
 import userModule from './modules/user';
 import authModule from './modules/auth';
+import localeModule from './modules/locale';
+
 
 export const store = createStore({
   // Корневое состояние
@@ -27,7 +29,10 @@ export const store = createStore({
     category: categoryModule,
     users: userModule,
     auth: authModule,
+    locale: localeModule,
   },
 
   
 });
+
+export default store;

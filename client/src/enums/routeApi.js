@@ -1,8 +1,8 @@
 export const ROUTE_API={
-    users:"/api/user",
-    category: "/api/category",
+    users:"/user",
+    category: "/category",
     csrf: '/sanctum/csrf-cookie',
-    login: '/api/auth/login',
-    register: '/api/auth/register',
-    logout: '/api/auth/logout',
+    login: '/auth/login',
+    register: '/auth/register',
+    logout: '/auth/logout',
 }

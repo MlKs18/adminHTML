@@ -1,9 +1,7 @@
 
 import { ROUTE_API } from '@/enums/routeApi';
 import { errorMessages } from 'vue/compiler-sfc';
-import axios from 'axios';
-axios.defaults.withCredentials = true;
-axios.defaults.withXSRFToken = true;
+import http from '@/plugins/axios';
 
 
 
@@ -41,7 +39,7 @@ const authModule = {
       commit('setLoading', true, { root: true });
 
       try {
-        const resp = await axios.post(ROUTE_API.logout);
+        const resp = await http.post(ROUTE_API.logout);
         commit('setUser', null);
         localStorage.removeItem("auth");
       } catch (error) {
@@ -68,8 +66,8 @@ const authModule = {
       commit('setLoading', true, { root: true });
 
       try {
-        await axios.get(ROUTE_API.csrf);
-        const loginResp = await axios.post(ROUTE_API.login, data);
+        await http.get(ROUTE_API.csrf, { baseURL: '' });
+        const loginResp = await http.post(ROUTE_API.login, data);
         commit('setUser', loginResp.data.user);
         localStorage.setItem("auth", JSON.stringify(loginResp.data.user));
       } catch (error) {
@@ -85,8 +83,8 @@ const authModule = {
       commit('setLoading', true, { root: true });
 
       try {
-       await axios.get(ROUTE_API.csrf);
-       const registerResp = await axios.post(ROUTE_API.register, data);
+       await http.get(ROUTE_API.csrf, { baseURL: '' });
+       const registerResp = await http.post(ROUTE_API.register, data);
        console.log('Успешный логин:', registerResp.data);
        commit('setUser', registerResp.data.user);
        localStorage.setItem("auth", JSON.stringify(registerResp.data.user));

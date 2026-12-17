@@ -6,6 +6,28 @@ import { computed } from 'vue';
 
 const store = useStore();
 const user = computed(() => store.getters['auth/getUser']);
+const menu = [
+{
+  id: 1,
+  title: "Дашборд",
+  path: PRIVATE_ROUTS_VALUE.users,
+},
+  {
+  id: 2,
+  title: "Пользователи",
+  path: PRIVATE_ROUTS_VALUE.users,
+},
+{
+  id: 3,
+  title: "Категории",
+  path: PRIVATE_ROUTS_VALUE.categories,
+},
+{
+  id: 4,
+  title: "Rbac",
+  path: PRIVATE_ROUTS_VALUE.categories,
+}
+]
 
 </script>
 
@@ -17,46 +39,14 @@ const user = computed(() => store.getters['auth/getUser']);
     </div>
    
     <nav class="sidebar__nav">
-      <div class="sidebar__section">Главное</div>
+      <template v-for="item in menu" :key="item.id" >
+        <RouterLink :to="item.path" class="sidebar__link"> 
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          {{item.title}}
 
-      <a href="#" class="sidebar__link sidebar__link--active">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
-        Дашборд
-      </a>
-      <a href="#" class="sidebar__link">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg>
-        Аналитика
-      </a>
+        </RouterLink>
+      </template>
 
-      <div class="sidebar__section">Управление</div>
-       <RouterLink :to="PRIVATE_ROUTS_VALUE.users" class="sidebar__link"> 
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-        Пользователи
-
-      </RouterLink>
-
-      <RouterLink :to="PRIVATE_ROUTS_VALUE.categories" class="sidebar__link"> 
-       <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="#fff"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>category-list-solid</title> <g id="Layer_2" data-name="Layer 2"> <g id="invisible_box" data-name="invisible box"> <rect width="48" height="48" fill="none"></rect> </g> <g id="icons_Q2" data-name="icons Q2"> <path d="M24,10h0a2,2,0,0,1,2-2H42a2,2,0,0,1,2,2h0a2,2,0,0,1-2,2H26A2,2,0,0,1,24,10Z"></path> <path d="M24,24h0a2,2,0,0,1,2-2H42a2,2,0,0,1,2,2h0a2,2,0,0,1-2,2H26A2,2,0,0,1,24,24Z"></path> <path d="M24,38h0a2,2,0,0,1,2-2H42a2,2,0,0,1,2,2h0a2,2,0,0,1-2,2H26A2,2,0,0,1,24,38Z"></path> <path d="M12,2a2.1,2.1,0,0,0-1.7,1L4.2,13a2.3,2.3,0,0,0,0,2,1.9,1.9,0,0,0,1.7,1H18a2.1,2.1,0,0,0,1.7-1,1.8,1.8,0,0,0,0-2l-6-10A1.9,1.9,0,0,0,12,2Z"></path> <path d="M12,30a6,6,0,1,1,6-6A6,6,0,0,1,12,30Z"></path> <path d="M16,44H8a2,2,0,0,1-2-2V34a2,2,0,0,1,2-2h8a2,2,0,0,1,2,2v8A2,2,0,0,1,16,44Z"></path> </g> </g> </g></svg>
-        Категории
-
-      </RouterLink>
-     
-      <a href="#" class="sidebar__link">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5M19 17a2 2 0 100-4 2 2 0 000 4zM7 7a2 2 0 100 4 2 2 0 000-4z"/></svg>
-        Заказы
-        <span class="sidebar__badge">12</span>
-      </a>
-      <a href="#" class="sidebar__link">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 12V8H6a2 2 0 010-4h12v4M4 6v14a2 2 0 002 2h14v-4M18 12a2 2 0 000 4h4v-4z"/></svg>
-        Продукты
-      </a>
-
-      <div class="sidebar__section">Система</div>
-
-      <a href="#" class="sidebar__link">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-        Настройки
-      </a>
     </nav>
 
     <div class="sidebar__footer">

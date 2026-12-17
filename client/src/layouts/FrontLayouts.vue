@@ -3,6 +3,29 @@ import { RouterLink, RouterView } from 'vue-router'
 
 import { PRIVATE_ROUTS_VALUE, PUBLIC_ROUTS_VALUE } from '@/enums';
 import FrontRightMenu from '@/components/header/FrontRightMenu.vue';
+
+const menu = [
+{
+  id: 1,
+  title: "Категории",
+  path: PUBLIC_ROUTS_VALUE.categories,
+},
+  {
+  id: 2,
+  title: "Каталог",
+  path: PUBLIC_ROUTS_VALUE.catalog,
+},
+{
+  id: 3,
+  title: "Блог",
+  path: PRIVATE_ROUTS_VALUE.categories,
+},
+{
+  id: 4,
+  title: "О нас",
+  path: PUBLIC_ROUTS_VALUE.about,
+}
+]
 </script>
 
 <template>
@@ -11,11 +34,11 @@ import FrontRightMenu from '@/components/header/FrontRightMenu.vue';
         <RouterLink class="logo" :to="PUBLIC_ROUTS_VALUE.home">Shop<span>.</span>Ru</RouterLink>
 
         <nav class="nav">
-          <a href="#" class="nav__link nav__link--active">Главная</a>
-          <a href="#categories" class="nav__link">Категории</a>
-          <a href="#top" class="nav__link">Товары</a>
-          <a href="#" class="nav__link">Блог</a>
-          <a href="#" class="nav__link">О нас</a>
+          <template v-for="item in menu" :key="item.id">
+            <RouterLink class="nav__link" :to="item.path">
+              {{ item.title }}
+            </RouterLink>
+          </template>
         </nav>
         <FrontRightMenu/>
       </div>
