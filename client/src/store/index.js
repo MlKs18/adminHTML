@@ -4,7 +4,7 @@ import categoryModule from './modules/category';
 import userModule from './modules/user';
 import authModule from './modules/auth';
 import localeModule from './modules/locale';
-
+import pageModule from './modules/page';
 
 export const store = createStore({
   // Корневое состояние
@@ -30,6 +30,7 @@ export const store = createStore({
     users: userModule,
     auth: authModule,
     locale: localeModule,
+    page: pageModule,
   },
 
   

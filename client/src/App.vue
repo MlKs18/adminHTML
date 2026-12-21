@@ -9,9 +9,13 @@ const route = useRoute()
 const router = useRouter()
 
 const user = computed(() => store.getters['auth/getUser'])
-
+const pages = computed(() => store.getters['page/getPages'])
 if (!user.value) {
   store.dispatch('auth/checkUser')
+}
+
+if(!pages.value) {
+  store.dispatch('page/fetchPages')
 }
 
 const currentLayout = computed(() => route.meta.layout ?? FrontLayouts)

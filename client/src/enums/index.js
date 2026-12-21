@@ -4,6 +4,7 @@ export const PRIVATE_ROUTS_VALUE = {
     editUsers: '/admin/user',
     categories: '/admin/categories',
     curt: '/curt',
+    adminPage: '/admin/page',
 };
 
 export const PUBLIC_ROUTS_VALUE = {

@@ -49,3 +49,12 @@ Route::prefix("auth")-> group(function () {
  Route::get('/test', [\App\Http\Controllers\TestController::class, 'index']);
  Route::get('/test/learn', [\App\Http\Controllers\TestController::class, 'learn']);
 
+ Route::prefix("page")-> group(function () {
+    Route::get('/', [\App\Http\Controllers\PageController::class, 'index']);
+    Route::get('/{id}', [\App\Http\Controllers\PageController::class, 'show']);
+    Route::post('/', [\App\Http\Controllers\PageController::class, 'store']);
+    Route::put('/{id}', [\App\Http\Controllers\PageController::class, 'update']);
+    Route::delete('/{id}', [\App\Http\Controllers\PageController::class, 'destroy']);
+
+});
+

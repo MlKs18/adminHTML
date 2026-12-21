@@ -5,4 +5,5 @@ export const ROUTE_API={
     login: '/auth/login',
     register: '/auth/register',
     logout: '/auth/logout',
+    page: '/page',
 }

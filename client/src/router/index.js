@@ -13,6 +13,8 @@ import IndexVue from '@/views/admin/categories/IndexVue.vue'
 import EditVue from '@/views/admin/categories/EditVue.vue'
 import AuthLayouts from '@/layouts/AuthLayouts.vue'
 import { routeMiddleware } from '@/middleware/roles.js'
+import AdminPages from '@/views/admin/pages/AdminPages.vue'
+import EditAdminPages from '@/views/admin/pages/EditAdminPages.vue'
 
 
 const router = createRouter({
@@ -76,6 +78,19 @@ const router = createRouter({
       component: CurtVue,
       meta: { requiresAuth:true}
     },
+    {
+      path: PRIVATE_ROUTS_VALUE.adminPage,
+      name: 'adminPage',
+      component: AdminPages,
+      meta: { layout: AdminLayouts, requiresAuth:true}
+    },
+    {
+      path: PRIVATE_ROUTS_VALUE.adminPage+"/:id",
+      name: 'adminEditPage',
+      component: EditAdminPages,
+      meta: { layout: AdminLayouts, requiresAuth:true}
+    },
+    
 
     {
       path: PUBLIC_ROUTS_VALUE.about,

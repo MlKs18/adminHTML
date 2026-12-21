@@ -26,7 +26,12 @@ const menu = [
   id: 4,
   title: "Rbac",
   path: PRIVATE_ROUTS_VALUE.categories,
-}
+},
+{
+  id: 5,
+  title: "Pages",
+  path: PRIVATE_ROUTS_VALUE.adminPage,
+},
 ]
 
 </script>

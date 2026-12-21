@@ -7,6 +7,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
+
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
@@ -37,7 +38,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
 
             CategorySeeder::class,
-            ProductSeeder::class
+            ProductSeeder::class,
+            PageSeeder::class,
         ]);
     }
 }
