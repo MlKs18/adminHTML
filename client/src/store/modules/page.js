@@ -45,28 +45,54 @@ const pageModule = {
   actions: {
       
       async fetchPages({ commit }) {
-      commit('setLoading', true, { root: true });
+         commit('setLoading', true, { root: true });
 
         try {
-            const resp = await http.post(ROUTE_API.page);
-            commit('setPages', resp.data);
-            localStorage.setItem("pages", JSON.stringify(resp.data));
-            let page = resp.data.find((elem)=>elem.id==1);
+            const resp = await http.get(ROUTE_API.page);
+            commit('setPages', resp.data.data);
+            localStorage.setItem("pages", JSON.stringify(resp.data.data));
+            let page = resp.data.data.find((elem)=>elem.id==1);
+            console.log(page);
             commit("setCurrent", page);
             localStorage.setItem("currentPage", JSON.stringify(page)); 
         } catch (error) {
             console.error('Ошибка загрузки:', error);
 
         } finally {
+          
         commit('setLoading', false, { root: true });
         }
     },
 
-    async setCurrentPage({ commit }, name) {
-        let page = resp.data.find((elem)=>elem.title==name);
-        commit("setCurrent", page);
-        localStorage.setItem("currentPage", JSON.stringify(page)); 
-      },
+    setCurrentPage({commit,state}, id) {
+        let current = state.pages.find((elem)=>elem.id==id);
+        commit("setCurrent", current);
+    },
+
+    async editPage({ commit }, {id, dataForm}) {
+      commit('setLoading', true, { root: true });
+
+      try {
+        // Имитация запроса к API
+        const response = await http.put(`${ROUTE_API.page}/${id}`, dataForm, {
+          headers: { 'Content-Type': 'application/json' },
+        });
+        commit('setPages', resp.data.data);
+            localStorage.setItem("pages", JSON.stringify(resp.data.data));
+            let page = response.data.data.find((elem)=>elem.id==id);
+            commit("setCurrent", page);
+            localStorage.setItem("currentPage", JSON.stringify(page)); 
+            } 
+      catch (error) {
+        console.error('Ошибка загрузки:', error);
+        // Можно добавить обработку ошибок (например, мутацию setError)
+      } finally {
+        // Выключаем loading в любом случае (успех или ошибка)
+        commit('setLoading', false, { root: true });
+      }
+    },
+
+   
   },
 };
 

@@ -10,9 +10,9 @@ const router = useRouter()
 
 const user = computed(() => store.getters['auth/getUser'])
 const pages = computed(() => store.getters['page/getPages'])
-if (!user.value) {
-  store.dispatch('auth/checkUser')
-}
+//if (!user.value) {
+  //store.dispatch('auth/checkUser')
+//}
 
 if(!pages.value) {
   store.dispatch('page/fetchPages')

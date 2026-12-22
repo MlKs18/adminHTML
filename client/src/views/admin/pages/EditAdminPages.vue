@@ -7,157 +7,89 @@ import { useStore } from 'vuex';
 import LoadingVue from "@/components/LoadingVue.vue";
 const store = useStore();
 const router = useRouter();
-store.dispatch('users/fetchUser',router.currentRoute.value.params.id);
-const user = computed(() => store.getters['users/getItem']);
-//const user = users.find(item => item.id == router.currentRoute.value.params.id);
-console.log(user.value);
+const page = computed(() => store.getters['page/getCurrent']);
+
 const form = ref( {
-  name:"",
-  email: "",
-})
+  header:"",
+  appeal: "",
+  description: "",
+  title: "",
+});
+
+form.value.header=page.value.header;
+form.value.appeal=page.value.appeal;
+form.value.description=page.value.description;
+form.value.title=page.value.title;
 const isLoading = computed(() => store.getters['isLoading']);
-const editUser = () => {
-  store.dispatch("users/editUser",{
+const editPage = () => {
+  store.dispatch("page/editPage",{
     id: router.currentRoute.value.params.id, 
     dataForm:form.value});
 }
-const errorMsg = computed(() => store.getters['users/getErrorMsg']); 
-
-
-watch(
-    () => user.value,
-    (newVal, oldVal) => {
-      console.log(newVal, oldVal)
-      if (newVal ) {
-        form.value.name = newVal.name;
-        form.value.email = newVal.email;
-       console.log(form)
-
-      }
-
-    },
-    {deep: true}
-);
-
+const errorMsg = computed(() => store.getters['page/getErrorMsg']); 
 
 </script>
 <template>
   <div
-  v-if="user"
+  v-if="page"
   class="edit-user">
     <h1 class="edit-user__title">Редактирование пользователя</h1>
 
 
-    <form class="edit-user__form" @submit.prevent ="editUser">
-      <!-- Аватар -->
-      <div class="form-group form-group--avatar">
-        <label class="form-label">Аватар</label>
-        <div class="avatar">
-          <div v-if="true" class="avatar__placeholder">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5" />
-              <path
-                  d="M4 20c0-3.314 3.582-6 8-6s8 2.686 8 6"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-              />
-            </svg>
-          </div>
-          <!-- Если аватар есть — картинка -->
-          <img v-else :src="'user.avatar'" alt="Аватар" class="avatar__img" />
-
-          <div class="avatar__actions">
-            <label class="btn btn--ghost">
-              Загрузить
-              <input type="file" accept="image/*" hidden />
-            </label>
-            <button type="button" class="btn btn--danger">Удалить</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Основные данные -->
+    <form class="edit-user__form" @submit.prevent ="editPage">
+      
       <div class="form-group">
-        <label for="name" class="form-label">Имя</label>
+        <label for="title" class="form-label">Title</label>
         <LoadingVue v-if="isLoading"/>
         <input
             v-else
-            v-model="form.name"
-            id="name"
+            v-model="form.title"
+            id="title"
+            type="text"
+            class="form-input"        />
+       
+        <div class="errorInput" v-if="errorMsg.title">{{ errorMsg.title[0]}}</div>
+      </div>
+
+      <div class="form-group">
+        <label for="header" class="form-label">Header</label>
+        <LoadingVue v-if="isLoading"/>
+        <input
+            v-else
+            v-model="form.header"
+            id="header"
             type="text"
             class="form-input"
-            placeholder="Иван Иванов"
+           
         />
-       
-        <div class="errorInput" v-if="errorMsg.name">{{ errorMsg.name[0]}}</div>
-      </div>
-
-      <div class="form-group">
-        <label for="email" class="form-label">Email</label>
-        <LoadingVue v-if="isLoading"/>
-        <input
-            v-else
-            v-model="form.email"
-            id="email"
-            type="email"
-            class="form-input"
-            placeholder="user@example.com"
-        />
-        <div class="errorInput" v-if="errorMsg.email">{{ errorMsg.email[0]}}</div>
+        <div class="errorInput" v-if="errorMsg.header">{{ errorMsg.header[0]}}</div>
       </div>
       
-      <!-- Соцсети и мессенджеры -->
-      <fieldset class="form-group form-group--full socials">
-        <legend class="form-label">Контакты и соцсети</legend>
-
-        <div class="socials__grid">
-          <div class="form-group">
-            <label for="phone" class="form-label">Телефон</label>
-            <input
-                id="phone"
-                type="tel"
-                class="form-input"
-                placeholder="+380 XX XXX XX XX"
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="telegram" class="form-label">Telegram</label>
-            <input
-                id="telegram"
-                type="text"
-                class="form-input"
-                placeholder="@username"
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="viber" class="form-label">Viber</label>
-            <input
-                id="viber"
-                type="text"
-                class="form-input"
-                placeholder="+380 XX XXX XX XX"
-            />
-          </div>
-        </div>
-      </fieldset>
+     
 
       <!-- Адрес -->
       <div class="form-group form-group--full">
-        <label for="address" class="form-label">Адрес</label>
+        <label for="address" class="form-label">appeal</label>
         <input
-            id="address"
+            v-model="form.appeal"
+            id="appeal"
             type="text"
             class="form-input"
-            placeholder="г. Киев, ул. Примерная, 1"
         />
+        <div class="errorInput" v-if="errorMsg.appeal">{{ errorMsg.appeal[0]}}</div>
+      </div>
+
+      <div class="form-group">
+        <label for="text" class="form-label">Описание</label>
+        <LoadingVue v-if="isLoading"/>
+        <textarea id="text"  v-model="form.description"></textarea>
+       
+        <div class="errorInput" v-if="errorMsg.description">{{ errorMsg.description[0]}}</div>
       </div>
 
       <!-- Кнопки -->
       <div class="edit-user__actions">
-        <button type="button" class="btn btn--ghost">Отмена</button>
+
         <button type="submit" class="btn btn--primary">Сохранить</button>
       </div>
     </form>

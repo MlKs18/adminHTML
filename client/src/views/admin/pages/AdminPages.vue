@@ -8,21 +8,23 @@ import LoadingVue from "@/components/LoadingVue.vue";
 const store = useStore();
 
 const router = useRouter();
+const pages = computed(() => store.getters['page/getPages']);
+const isLoading = computed(() => store.getters['isLoading']);
 
 const goToEdit = (id) => {
-  router.push({ name: 'editUser', params: { id } });
+    store.dispatch('page/setCurrentPage',id);
+    router.push({ name: 'adminEditPage', params: { id } });
+  
+
 };
 
 
 
-onMounted(() => {
-  store.dispatch('users/fetchUsers');
-});
-const users = computed(() => store.getters['users/getItems']);
-const isLoading = computed(() => store.getters['isLoading']);
+
+
 console.log(isLoading.value)
-const deleteUser = (id) => {
-    store.dispatch('users/deleteItem', id);
+const deletePages = (id) => {
+    //store.dispatch('users/deleteItem', id);
 }
 
 </script>
@@ -35,8 +37,7 @@ const deleteUser = (id) => {
         <thead>
             <tr>
                 <th>id</th>
-                <th>name</th>
-                <th>email</th>
+                <th>title</th>
                 <th>Axtions</th>
             </tr>
         </thead>
@@ -46,21 +47,19 @@ const deleteUser = (id) => {
                 <td><LoadingVue/></td>
                 <td><LoadingVue/></td>
                 <td><LoadingVue/></td>
-                <td><LoadingVue/></td>
               </tr>
 
             </template>
             <template v-else>
-              <tr v-for="user in users" :key="user.id">
-                  <td>{{ user.id }}</td>
-                  <td>{{ user.name }}</td>
-                  <td>{{user.email}}</td>
+              <tr v-for="page in pages" :key="page.id">
+                  <td>{{ page.id }}</td>
+                  <td>{{ page.header }}</td>
                   <td>
                       <div class="btn-wrapper">
                           <button
-                          @click="goToEdit(user.id)"
+                          @click="goToEdit(page.id)"
                           class="edit-btn">edit</button>
-                          <button class="delete-btn" @click="deleteUser(user.id)">delete</button>
+                          <button class="delete-btn" @click="deletePages(page.id)">delete</button>
                       </div>
 
                   </td>

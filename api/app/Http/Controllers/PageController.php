@@ -54,8 +54,39 @@ class PageController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
-    }
+       $data = $request->validate([
+                'title' => [ 'string', 'min:2'],
+                'description' => [ 'required','string'],
+                'appeal' => [ 'string', 'min:2'],
+                'header' => [ 'string', 'min:2'],
+            ]);
+
+
+
+        $page=Page::find($id);
+        if (!$page) {
+            return response()->json([
+                'errors' => "user not found",
+            ], 404);
+        }
+
+        $page->update([
+            'title' => $data['title'],
+
+        ]);
+
+        $page->translation()->update([
+            'title' => $data['header'],
+            'appeal' => $data['appeal'],
+            'description' => $data['description']
+        ]);
+            $pages=Page::get();
+            return PageResource::collection($pages);
+            }
+
+
+
+
 
     /**
      * Remove the specified resource from storage.
