@@ -88,6 +88,7 @@ const menu = [
     top: 0;
     height: 100vh;
     overflow-y: auto;
+    width: 20%;
   }
 
   .sidebar__logo {

@@ -1,5 +1,5 @@
 <script setup>
-
+import AdminLanguageSelector from './AdminLanguageSelector.vue';
 </script>
 
 <template>
@@ -9,16 +9,12 @@
       </button>
 
       <h2 class="topbar__title">Дашборд</h2>
-
-      <div class="search">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input type="text" placeholder="Поиск...">
-      </div>
-
-      <button class="icon-btn" aria-label="Уведомления">
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
-        <span class="icon-btn__dot"></span>
-      </button>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="25" height="20">
+        <rect width="3" height="2" fill="#FFFFFF"/>
+        <rect y="0.6667" width="3" height="0.6667" fill="#0039A6"/>
+        <rect y="1.3333" width="3" height="0.6667" fill="#D52B1E"/>
+    </svg>
+      <AdminLanguageSelector/>
     </header>
 </template>
 
@@ -34,6 +30,7 @@
     position: sticky;
     top: 0;
     z-index: 10;
+    justify-content: space-between;
   }
 
   .topbar__title {

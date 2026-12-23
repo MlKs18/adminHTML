@@ -1,0 +1,7 @@
+<template>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="25" height="20">
+        <rect width="3" height="2" fill="#FFFFFF"/>
+        <rect y="0.6667" width="3" height="0.6667" fill="#0039A6"/>
+        <rect y="1.3333" width="3" height="0.6667" fill="#D52B1E"/>
+    </svg>
+</template>

@@ -2,6 +2,7 @@
 import { ROUTE_API } from '@/enums/routeApi';
 import { errorMessages } from 'vue/compiler-sfc';
 import axios from 'axios';
+import { P } from 'vue-router/dist/index-D7ja2BKs.js';
 axios.defaults.withCredentials = true;
 axios.defaults.withXSRFToken = true;
 
@@ -12,16 +13,20 @@ const localeModule = {
 
   state: () => ({
     carrent: localStorage.getItem('locale') || "ru",
-    errorMsg: {}
+    errorMsg: {},
+    locales: JSON.parse(localStorage.getItem('locales') || []),
 
   }),
 
   getters: {
     getCurrentLocale(state) {
-      return state.user
+      return state.current;
     },
     getErrorMsg(state) {
       return state.errorMsg
+    },
+    getLocales(state) {
+      return state.locales
     },
 
 
@@ -29,11 +34,14 @@ const localeModule = {
 
   mutations: {
 
-    setUser(state, user) {
-      state.user = user
+    setCurrentLocale(state, current) {
+      state.current = current;
     },
     setErrorMsg(state, data) {
       state.errorMsg = data;
+    },
+    setLocales(state, locales) {
+      state.locales = locales; 
     }
   },
 
@@ -44,7 +52,8 @@ const localeModule = {
 
   actions: {
 
-      async logout({ commit }) {
+
+      async fetchAllLocales({ commit }) {
       commit('setLoading', true, { root: true });
 
       try {
@@ -59,7 +68,7 @@ const localeModule = {
       }
     },
 
-    async checkUser({ commit }) {
+    async fetchCurrentLocales({ commit }) {
         const authInLocalStorage = localStorage.getItem("auth");
         if (authInLocalStorage) {
           const res = JSON.parse(authInLocalStorage);
@@ -67,44 +76,11 @@ const localeModule = {
           commit("setUser", res);
         }
       },
-    setUser ({commit}, user) {
+    async setCurrentLocale ({commit}, user) {
       commit('setUser', user)
     },
 
-    async login({ commit }, data) {
-      commit('setLoading', true, { root: true });
-
-      try {
-        await axios.get(ROUTE_API.csrf);
-        const loginResp = await axios.post(ROUTE_API.login, data);
-        commit('setUser', loginResp.data.user);
-        localStorage.setItem("auth", JSON.stringify(loginResp.data.user));
-      } catch (error) {
-        console.error('Ошибка загрузки:', error);
-
-      } finally {
-      commit('setLoading', false, { root: true });
-      }
-    },
-
-    async register({ commit },data) {
-
-      commit('setLoading', true, { root: true });
-
-      try {
-       await axios.get(ROUTE_API.csrf);
-       const registerResp = await axios.post(ROUTE_API.register, data);
-       console.log('Успешный логин:', registerResp.data);
-       commit('setUser', registerResp.data.user);
-       localStorage.setItem("auth", JSON.stringify(registerResp.data.user));
-      } catch (error) {
-        console.error('Ошибка загрузки:', error);
-        // Можно добавить обработку ошибок (например, мутацию setError)
-      } finally {
-        // Выключаем loading в любом случае (успех или ошибка)
-        commit('setLoading', false, { root: true });
-      }
-    },
+    
   },
 };
 
