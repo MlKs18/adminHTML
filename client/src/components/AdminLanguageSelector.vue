@@ -1,18 +1,35 @@
 
 <script setup>
-    let localeAll = [
-        {id:1, name:'en'}
-    ]
-    let locale = 'en'; 
+import { computed, ref } from 'vue'
+import { useStore } from 'vuex'
+import IconEngFlag from './icons/IconEngFlag.vue';
+import IconRuFlag from './icons/IconRuFlag.vue';
 
-    let setLocale = () => {}
+
+const store = useStore()
+const currentLocale = computed(() => store.getters['locale/getCurrentLocale']);
+const locale = ref(currentLocale.value);
+const allLocales = computed(() => store.getters['locale/getLocales']);
+console.log(allLocales.value);
+    const getFlagForLocale = (locale) => {
+        if (locale == 'ru') {
+            return IconRuFlag;
+        }
+        return IconEngFlag;
+    }
+    let setLocale = (locale) => {
+        store.dispatch('locale/setCurrentLocale', locale);
+    }
 
 </script>
 
 <template>
     <div class="ml-4">
         <select v-model="locale" @change="setLocale">
-            <option v-for="(v, i) in localeAll" :key="i" :value="i">{{v.name}}</option>
+            <template v-for="(v, i) in allLocales" :key="i">
+            <option :value="i" :selected="currentLocale">{{ i }}</option>
+
+            </template>
         </select>
     </div>
 </template>

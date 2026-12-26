@@ -1,3 +1,4 @@
+<template>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="25" height="20">
   <rect width="60" height="30" fill="#012169"/>
   <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/>
@@ -5,3 +6,4 @@
   <path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10"/>
   <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/>
 </svg>
+</template>

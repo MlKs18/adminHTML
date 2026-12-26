@@ -10,9 +10,21 @@ const router = useRouter()
 
 const user = computed(() => store.getters['auth/getUser'])
 const pages = computed(() => store.getters['page/getPages'])
+const allLocales = computed(() => store.getters['locale/getLocales']);
+const isFetchCurrentLocales = computed(() => store.getters['locale/getIsFetchCurrentLocales']);
 //if (!user.value) {
   //store.dispatch('auth/checkUser')
 //}
+
+if (!isFetchCurrentLocales.value) {
+  store.dispatch('locale/fetchCurrentLocales')
+}
+
+if(!allLocales.value.lengths) {
+
+  console.log(111);
+  store.dispatch('locale/fetchAllLocales')
+}
 
 if(!pages.value) {
   store.dispatch('page/fetchPages')

@@ -11,7 +11,6 @@ class LocaleController extends Controller
      */
     public function index()
     {
-        dd ( app()->getLocale());
         return response()->json(LaravelLocalization::getSupportedLocales());
 
     }
@@ -19,7 +18,7 @@ class LocaleController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show()
     {
         return app()->getLocale();
     }
@@ -28,9 +27,16 @@ class LocaleController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request)
     {
+        $data = $request->validate([
+                'locale' => [ 'string', 'required', 'min:2'],
+
+            ]);
+        $lang = $data['locale'];
+
         Session()->put('locale', $lang);
         app()->setLocale($lang);
+        return app()->getLocale();
     }
 }

@@ -1,11 +1,6 @@
 
 import { ROUTE_API } from '@/enums/routeApi';
-import { errorMessages } from 'vue/compiler-sfc';
-import axios from 'axios';
-import { P } from 'vue-router/dist/index-D7ja2BKs.js';
-axios.defaults.withCredentials = true;
-axios.defaults.withXSRFToken = true;
-
+import http from '@/plugins/axios';
 
 
 const localeModule = {
@@ -14,8 +9,8 @@ const localeModule = {
   state: () => ({
     carrent: localStorage.getItem('locale') || "ru",
     errorMsg: {},
-    locales: JSON.parse(localStorage.getItem('locales') || []),
-
+    locales: JSON.parse(localStorage.getItem('locales') )|| [],
+    isFetchCurrentLocales: false,
   }),
 
   getters: {
@@ -28,7 +23,9 @@ const localeModule = {
     getLocales(state) {
       return state.locales
     },
-
+    getIsFetchCurrentLocales(state) {
+      return state.isFetchCurrentLocales
+    }
 
   },
 
@@ -42,24 +39,47 @@ const localeModule = {
     },
     setLocales(state, locales) {
       state.locales = locales; 
+    },
+    setIsFetchCurrentLocales(state, flag) {
+      state.isFetchCurrentLocales = flag;
     }
   },
-
-
-
-
-
-
   actions: {
 
-
       async fetchAllLocales({ commit }) {
-      commit('setLoading', true, { root: true });
+        commit('setLoading', true, { root: true });
 
       try {
-        const resp = await axios.post(ROUTE_API.logout);
-        commit('setUser', null);
-        localStorage.removeItem("auth");
+        const resp = await http.get(ROUTE_API.locale);
+        commit("setLocales", resp.data);
+        localStorage.setItem("locales", JSON.stringify(resp.data)); 
+      } catch (error) {
+        console.error('Ошибка загрузки:', error);
+      } finally {
+      commit('setLoading', false, { root: true });
+      }
+    },
+    async fetchCurrentLocales({ commit }) {
+      commit('setLoading', true, { root: true });
+      try {
+        const resp = await http.get(ROUTE_API.localeShow);
+        commit("setCurrentLocale", resp.data);
+        commit("setIsFetchCurrentLocales", true);
+        localStorage.setItem("locale", resp.data); 
+      } catch (error) {
+        console.error('Ошибка загрузки:', error);
+
+      } finally {
+      commit('setLoading', false, { root: true });
+      }
+      },
+    async setCurrentLocale ({commit}, locale) {
+      commit('setLoading', true, { root: true });
+      try {
+        const resp = await http.put(ROUTE_API.locale, {locale:locale});
+        commit("setCurrentLocale", resp.data);
+        console.log('CurrentLocale', resp.data);
+        localStorage.setItem("locale", resp.data); 
       } catch (error) {
         console.error('Ошибка загрузки:', error);
 
@@ -67,20 +87,6 @@ const localeModule = {
       commit('setLoading', false, { root: true });
       }
     },
-
-    async fetchCurrentLocales({ commit }) {
-        const authInLocalStorage = localStorage.getItem("auth");
-        if (authInLocalStorage) {
-          const res = JSON.parse(authInLocalStorage);
-          console.log(res)
-          commit("setUser", res);
-        }
-      },
-    async setCurrentLocale ({commit}, user) {
-      commit('setUser', user)
-    },
-
-    
   },
 };
 

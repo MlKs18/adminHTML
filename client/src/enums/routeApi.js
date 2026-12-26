@@ -6,4 +6,6 @@ export const ROUTE_API={
     register: '/auth/register',
     logout: '/auth/logout',
     page: '/page',
+    locale: '/locale',
+    localeShow: '/locale/show',
 }

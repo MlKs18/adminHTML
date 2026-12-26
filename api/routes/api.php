@@ -60,8 +60,8 @@ Route::prefix("auth")-> group(function () {
 
 Route::prefix("locale")-> group(function () {
     Route::get('/', [\App\Http\Controllers\LocaleController::class, 'index']);
-    Route::get('/{id}', [\App\Http\Controllers\LocaleController::class, 'show']);
-    Route::put('/{id}', [\App\Http\Controllers\LocaleController::class, 'update']);
+    Route::get('/show', [\App\Http\Controllers\LocaleController::class, 'show']);
+    Route::put('/', [\App\Http\Controllers\LocaleController::class, 'update']);
 
 
 });
