@@ -1,5 +1,5 @@
 <script setup>
-import axios from 'axios';
+
 import { ref, onMounted, computed, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { PRIVATE_ROUTS_VALUE } from '@/enums';
@@ -19,7 +19,7 @@ onMounted(() => {
 });
 const categories = computed(() => store.getters['category/getItems']);
 const isLoading = computed(() => store.getters['isLoading']);
-console.log(isLoading.value)
+console.log(categories.value)
 const deleteCategory = (id) => {
     store.dispatch('category/deleteItem', id);
 }

@@ -36,6 +36,7 @@ watch(user, (val) => {
 
 watch(currentLocale, (val) => {
   store.dispatch('page/fetchPages')
+  store.dispatch('category/fetchCategories'); 
 })
 </script>
 

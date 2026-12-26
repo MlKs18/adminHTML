@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\Product;
 use App\Models\CategoryTranslation;
+use App\Models\Media;
 class Category extends Model
 {
     use HasFactory;
@@ -23,5 +24,10 @@ class Category extends Model
     public function products()
     {
         return $this->hasMany(Product::class);
+    }
+
+    public function image()
+    {
+        return $this->morphMany(Media::class, 'imagentable');
     }
 }

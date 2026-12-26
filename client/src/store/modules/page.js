@@ -64,8 +64,8 @@ const pageModule = {
         }
     },
 
-    setCurrentPage({commit,state}, id) {
-        let current = state.pages.find((elem)=>elem.id==id);
+    setCurrentPage({commit,state}, title) {
+        let current = state.pages.find((elem)=>elem.title==title);
         commit("setCurrent", current);
     },
 

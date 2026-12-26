@@ -3,6 +3,7 @@ import { useRouter } from 'vue-router';
 import { useStore } from 'vuex';
 import {computed, watch} from 'vue';
 import { PUBLIC_ROUTS_VALUE } from '@/enums';
+import AdminLanguageSelector from '../AdminLanguageSelector.vue';
 
 const router = useRouter();
 const store = useStore();
@@ -21,6 +22,7 @@ const logout = () => {
 
 <template>
 <div class="header__actions">
+          <AdminLanguageSelector/>
           <button class="icon-btn" aria-label="Поиск">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"/>

@@ -3,7 +3,11 @@
 import LoadingVue from "@/components/LoadingVue.vue";
 import { computed } from 'vue';
 const store = useStore();
+store.dispatch('page/setCurrentPage', 'categories');
+const page = computed(() => store.getters['page/getCurrent']);
+store.dispatch('category/fetchCategories');
 const categories = computed(() => store.getters['category/getCategories']);
+console.log(page.value);
 </script>
 
 <template>
@@ -18,10 +22,9 @@ const categories = computed(() => store.getters['category/getCategories']);
         <span class="current">Категории</span>
       </nav>
 
-      <h1 class="page-head__title">Все категории</h1>
+      <h1 class="page-head__title">{{ page.header }}</h1>
       <p class="page-head__subtitle">
-        Более 1 000 товаров в 8 категориях. Выберите нужную и переходите
-        к каталогу — с удобными фильтрами и сортировкой.
+       {{ page.description }}
       </p>
     </div>
   </section>

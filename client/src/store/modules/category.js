@@ -5,10 +5,11 @@ const categoryModule = {
   namespaced: true,
 
   state: () => ({
+    categories: [],
     items: [],
     item: null,
     errorMsg: {},
-    categories: [
+    categories1: [
     {
         id: 1,
         img: "/src/assets/img/images.jpeg",
@@ -136,11 +137,10 @@ const categoryModule = {
       commit('setLoading', true, { root: true });
   
       try {
-      const response = await fetch(ROUTE_API.category);
-      if (!response.ok) throw new Error('Network error');
-      const data = await response.json();
-      
-      commit('setItems', data.data);
+      const response = await http.get(ROUTE_API.category);
+          
+      commit('setItems', response.data.data);
+      console.log(response.data);
       } catch (error) {
         console.error('Ошибка загрузки:', error);
      

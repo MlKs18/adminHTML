@@ -1,5 +1,12 @@
 <script setup>
+  import { useStore } from 'vuex'
+  import { computed, watch } from 'vue'
+  
 
+  const store = useStore();
+  store.dispatch('page/setCurrentPage', 'home');
+  const page = computed(() => store.getters['page/getCurrent']);
+  console.log(page);
 </script>
 
 <template>
@@ -15,12 +22,9 @@
 
       <div class="container hero__inner">
         <div class="hero__content">
-          <span class="hero__tag">Новая коллекция 2025</span>
-          <h1 class="hero__title">Товары для тех, кто ценит качество</h1>
-          <p class="hero__text">
-            Тысячи проверенных товаров, быстрая доставка по всей стране
-            и честные отзывы покупателей. Найди своё уже сегодня.
-          </p>
+          <span class="hero__tag">{{page.appeal}}</span>
+          <h1 class="hero__title">{{page.header}}</h1>
+          <p class="hero__text">{{ page.description }}</p>
           <div class="hero__actions">
             <a href="#top" class="btn btn--primary">
               Смотреть товары
