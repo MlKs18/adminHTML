@@ -17,8 +17,9 @@ console.log(allLocales.value);
         }
         return IconEngFlag;
     }
-    let setLocale = (locale) => {
-        store.dispatch('locale/setCurrentLocale', locale);
+    let setLocale = () => {
+        console.log(locale.value)
+        store.dispatch('locale/setCurrentLocale', {locale: locale.value});
     }
 
 </script>
@@ -27,7 +28,7 @@ console.log(allLocales.value);
     <div class="ml-4">
         <select v-model="locale" @change="setLocale">
             <template v-for="(v, i) in allLocales" :key="i">
-            <option :value="i" :selected="currentLocale">{{ i }}</option>
+            <option :value="i" >{{ i }}</option>
 
             </template>
         </select>

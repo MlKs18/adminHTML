@@ -7,7 +7,7 @@ const localeModule = {
   namespaced: true,
 
   state: () => ({
-    carrent: localStorage.getItem('locale') || "ru",
+    current: localStorage.getItem('locale') || "ru",
     errorMsg: {},
     locales: JSON.parse(localStorage.getItem('locales') )|| [],
     isFetchCurrentLocales: false,
@@ -38,7 +38,7 @@ const localeModule = {
       state.errorMsg = data;
     },
     setLocales(state, locales) {
-      state.locales = locales; 
+      state.locales = locales;
     },
     setIsFetchCurrentLocales(state, flag) {
       state.isFetchCurrentLocales = flag;
@@ -52,7 +52,7 @@ const localeModule = {
       try {
         const resp = await http.get(ROUTE_API.locale);
         commit("setLocales", resp.data);
-        localStorage.setItem("locales", JSON.stringify(resp.data)); 
+        localStorage.setItem("locales", JSON.stringify(resp.data));
       } catch (error) {
         console.error('Ошибка загрузки:', error);
       } finally {
@@ -63,9 +63,10 @@ const localeModule = {
       commit('setLoading', true, { root: true });
       try {
         const resp = await http.get(ROUTE_API.localeShow);
+        console.log(resp.data)
         commit("setCurrentLocale", resp.data);
         commit("setIsFetchCurrentLocales", true);
-        localStorage.setItem("locale", resp.data); 
+        localStorage.setItem("locale", resp.data);
       } catch (error) {
         console.error('Ошибка загрузки:', error);
 
@@ -74,12 +75,13 @@ const localeModule = {
       }
       },
     async setCurrentLocale ({commit}, locale) {
+        console.log(locale)
       commit('setLoading', true, { root: true });
       try {
-        const resp = await http.put(ROUTE_API.locale, {locale:locale});
+        const resp = await http.put(ROUTE_API.locale, locale);
         commit("setCurrentLocale", resp.data);
         console.log('CurrentLocale', resp.data);
-        localStorage.setItem("locale", resp.data); 
+        localStorage.setItem("locale", resp.data);
       } catch (error) {
         console.error('Ошибка загрузки:', error);
 

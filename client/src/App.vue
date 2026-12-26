@@ -12,17 +12,13 @@ const user = computed(() => store.getters['auth/getUser'])
 const pages = computed(() => store.getters['page/getPages'])
 const allLocales = computed(() => store.getters['locale/getLocales']);
 const isFetchCurrentLocales = computed(() => store.getters['locale/getIsFetchCurrentLocales']);
-//if (!user.value) {
-  //store.dispatch('auth/checkUser')
-//}
+const currentLocale = computed(() => store.getters['locale/getCurrentLocale']);
 
 if (!isFetchCurrentLocales.value) {
   store.dispatch('locale/fetchCurrentLocales')
 }
 
 if(!allLocales.value.lengths) {
-
-  console.log(111);
   store.dispatch('locale/fetchAllLocales')
 }
 
@@ -36,6 +32,10 @@ watch(user, (val) => {
   if (!val && route.meta.requiresAuth) {
     router.replace({ name: 'home', query: { redirect: route.path } })
   }
+})
+
+watch(currentLocale, (val) => {
+  store.dispatch('page/fetchPages')
 })
 </script>
 

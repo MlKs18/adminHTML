@@ -31,7 +31,6 @@ class LocaleController extends Controller
     {
         $data = $request->validate([
                 'locale' => [ 'string', 'required', 'min:2'],
-
             ]);
         $lang = $data['locale'];
 

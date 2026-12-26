@@ -10,11 +10,10 @@ const store = useStore();
 const router = useRouter();
 const pages = computed(() => store.getters['page/getPages']);
 const isLoading = computed(() => store.getters['isLoading']);
-
+console.log(pages.value)
 const goToEdit = (id) => {
     store.dispatch('page/setCurrentPage',id);
     router.push({ name: 'adminEditPage', params: { id } });
-  
 
 };
 
