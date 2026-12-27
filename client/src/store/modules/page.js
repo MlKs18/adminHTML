@@ -10,7 +10,7 @@ const pageModule = {
 
   state: () => ({
     pages: JSON.parse(localStorage.getItem('pages') || null),
-
+    currentPageTitle: 'home',
     current: JSON.parse(localStorage.getItem('currentPage') || null),
     errorMsg: {}
 
@@ -22,6 +22,9 @@ const pageModule = {
     },
     getCurrent(state) {
       return state.current
+    },
+    getCurrentPageTitle(state) {
+      return state.currentPageTitle
     },
     getErrorMsg(state) {
       return state.errorMsg
@@ -39,11 +42,14 @@ const pageModule = {
     },
     setErrorMsg(state, data) {
       state.errorMsg = data;
-    }
+    },
+    setCurrentPageTitle(state, title){
+        state.currentPageTitle = title
+    },
   },
 
   actions: {
-      
+
       async fetchPages({ commit }) {
          commit('setLoading', true, { root: true });
 
@@ -51,22 +57,35 @@ const pageModule = {
             const resp = await http.get(ROUTE_API.page);
             commit('setPages', resp.data.data);
             localStorage.setItem("pages", JSON.stringify(resp.data.data));
-            let page = resp.data.data.find((elem)=>elem.id==1);
-            console.log(page);
-            commit("setCurrent", page);
-            localStorage.setItem("currentPage", JSON.stringify(page)); 
         } catch (error) {
             console.error('Ошибка загрузки:', error);
 
         } finally {
-          
+
         commit('setLoading', false, { root: true });
         }
     },
 
-    setCurrentPage({commit,state}, title) {
-        let current = state.pages.find((elem)=>elem.title==title);
-        commit("setCurrent", current);
+      setCurrentPageTitle({commit}, title) {
+          commit("setCurrentPageTitle", title);
+      },
+
+    async setCurrentPage({commit,state}) {
+        commit('setLoading', true, { root: true });
+        console.log(state.currentPageTitle)
+
+        try {
+            const resp = await http.get(`${ROUTE_API.page}/${state.currentPageTitle}`);
+            console.log(resp.data.data)
+            commit("setCurrent", resp.data.data);
+            localStorage.setItem("currentPage", JSON.stringify(resp.data.data));
+        } catch (error) {
+            console.error('Ошибка загрузки:', error);
+
+        } finally {
+
+            commit('setLoading', false, { root: true });
+        }
     },
 
     async editPage({ commit }, {id, dataForm}) {
@@ -81,8 +100,8 @@ const pageModule = {
             localStorage.setItem("pages", JSON.stringify(resp.data.data));
             let page = response.data.data.find((elem)=>elem.id==id);
             commit("setCurrent", page);
-            localStorage.setItem("currentPage", JSON.stringify(page)); 
-            } 
+            localStorage.setItem("currentPage", JSON.stringify(page));
+            }
       catch (error) {
         console.error('Ошибка загрузки:', error);
         // Можно добавить обработку ошибок (например, мутацию setError)
@@ -92,7 +111,7 @@ const pageModule = {
       }
     },
 
-   
+
   },
 };
 

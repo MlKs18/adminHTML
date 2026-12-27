@@ -2,7 +2,10 @@
 import { ROUTE_API } from '@/enums/routeApi';
 import http from '@/plugins/axios';
 
-
+const mandatoryRequestsWhenChangingLanguage =  async (dispatch)=>{
+  await dispatch('page/fetchPages', null, { root: true })
+  await dispatch('page/setCurrentPage', null, { root: true })
+}
 const localeModule = {
   namespaced: true,
 
@@ -74,14 +77,14 @@ const localeModule = {
       commit('setLoading', false, { root: true });
       }
       },
-    async setCurrentLocale ({commit}, locale) {
+    async setCurrentLocale ({commit, dispatch}, locale) {
         console.log(locale)
       commit('setLoading', true, { root: true });
       try {
         const resp = await http.put(ROUTE_API.locale, locale);
         commit("setCurrentLocale", resp.data);
-        console.log('CurrentLocale', resp.data);
         localStorage.setItem("locale", resp.data);
+        mandatoryRequestsWhenChangingLanguage(dispatch);
       } catch (error) {
         console.error('Ошибка загрузки:', error);
 

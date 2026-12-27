@@ -3,17 +3,21 @@
 import LoadingVue from "@/components/LoadingVue.vue";
 import { computed } from 'vue';
 const store = useStore();
-store.dispatch('page/setCurrentPage', 'categories');
+  const currentPageTitle = computed(() => store.getters['page/getCurrentPageTitle']);
+  if(currentPageTitle.value !=='categories') {
+    store.dispatch('page/setCurrentPageTitle', 'categories');
+    store.dispatch('page/setCurrentPage');
+  }
 const page = computed(() => store.getters['page/getCurrent']);
 store.dispatch('category/fetchCategories');
 const categories = computed(() => store.getters['category/getCategories']);
-console.log(page.value);
+  console.log(page.value)
 </script>
 
 <template>
- 
 
- 
+
+
   <section class="page-head">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Хлебные крошки">
@@ -68,7 +72,7 @@ console.log(page.value);
           </div>
         </a>
         </template>
-       
+
 
       </div>
     </div>
@@ -117,7 +121,7 @@ console.log(page.value);
     </div>
   </section>
 
-  
+
 
 </template>
 

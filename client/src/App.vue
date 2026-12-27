@@ -9,7 +9,7 @@ const route = useRoute()
 const router = useRouter()
 
 const user = computed(() => store.getters['auth/getUser'])
-const pages = computed(() => store.getters['page/getPages'])
+// const pages = computed(() => store.getters['page/getPages'])
 const allLocales = computed(() => store.getters['locale/getLocales']);
 const isFetchCurrentLocales = computed(() => store.getters['locale/getIsFetchCurrentLocales']);
 const currentLocale = computed(() => store.getters['locale/getCurrentLocale']);
@@ -22,9 +22,6 @@ if(!allLocales.value.lengths) {
   store.dispatch('locale/fetchAllLocales')
 }
 
-if(!pages.value) {
-  store.dispatch('page/fetchPages')
-}
 
 const currentLayout = computed(() => route.meta.layout ?? FrontLayouts)
 
@@ -34,10 +31,10 @@ watch(user, (val) => {
   }
 })
 
-watch(currentLocale, (val) => {
-  store.dispatch('page/fetchPages')
-  store.dispatch('category/fetchCategories'); 
-})
+// watch(currentLocale, (val) => {
+//   store.dispatch('page/fetchPages')
+//   store.dispatch('category/fetchCategories');
+// })
 </script>
 
 <template>

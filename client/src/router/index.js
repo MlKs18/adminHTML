@@ -15,6 +15,7 @@ import AuthLayouts from '@/layouts/AuthLayouts.vue'
 import { routeMiddleware } from '@/middleware/roles.js'
 import AdminPages from '@/views/admin/pages/AdminPages.vue'
 import EditAdminPages from '@/views/admin/pages/EditAdminPages.vue'
+import CreateCategory from "@/views/admin/categories/CreateCategory.vue";
 
 
 const router = createRouter({
@@ -50,6 +51,12 @@ const router = createRouter({
       path: PRIVATE_ROUTS_VALUE.categories+"/:id",
       name: 'editAdminCategory',
       component: EditVue,
+      meta: { layout: AdminLayouts, requiresAuth:true}
+    },
+    {
+      path: PRIVATE_ROUTS_VALUE.categories+"/create",
+      name: 'createAdminCategory',
+      component: CreateCategory,
       meta: { layout: AdminLayouts, requiresAuth:true}
     },
     {
@@ -90,7 +97,7 @@ const router = createRouter({
       component: EditAdminPages,
       meta: { layout: AdminLayouts, requiresAuth:true}
     },
-    
+
 
     {
       path: PUBLIC_ROUTS_VALUE.about,

@@ -1,17 +1,20 @@
 <script setup>
   import { useStore } from 'vuex'
   import { computed, watch } from 'vue'
-  
+
 
   const store = useStore();
-  store.dispatch('page/setCurrentPage', 'home');
+  const currentPageTitle = computed(() => store.getters['page/getCurrentPageTitle']);
+  if(currentPageTitle.value !=='home') {
+    store.dispatch('page/setCurrentPageTitle', 'home');
+    store.dispatch('page/setCurrentPage');
+  }
   const page = computed(() => store.getters['page/getCurrent']);
-  console.log(page);
 </script>
 
 <template>
   <main>
-   
+
 
     <!-- ============ 2. HERO ============ -->
     <section class="hero">

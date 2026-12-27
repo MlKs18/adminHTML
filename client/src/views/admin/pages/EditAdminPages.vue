@@ -1,8 +1,6 @@
 <script setup>
-import axios from 'axios';
 import { ref, onMounted, computed, watch } from 'vue';
 import { useRouter } from 'vue-router';
-import { PRIVATE_ROUTS_VALUE } from '@/enums';
 import { useStore } from 'vuex';
 import LoadingVue from "@/components/LoadingVue.vue";
 const store = useStore();
@@ -23,10 +21,10 @@ form.value.title=page.value.title;
 const isLoading = computed(() => store.getters['isLoading']);
 const editPage = () => {
   store.dispatch("page/editPage",{
-    id: router.currentRoute.value.params.id, 
+    id: router.currentRoute.value.params.id,
     dataForm:form.value});
 }
-const errorMsg = computed(() => store.getters['page/getErrorMsg']); 
+const errorMsg = computed(() => store.getters['page/getErrorMsg']);
 
 </script>
 <template>
@@ -37,7 +35,7 @@ const errorMsg = computed(() => store.getters['page/getErrorMsg']);
 
 
     <form class="edit-user__form" @submit.prevent ="editPage">
-      
+
       <div class="form-group">
         <label for="title" class="form-label">Title</label>
         <LoadingVue v-if="isLoading"/>
@@ -47,7 +45,7 @@ const errorMsg = computed(() => store.getters['page/getErrorMsg']);
             id="title"
             type="text"
             class="form-input"        />
-       
+
         <div class="errorInput" v-if="errorMsg.title">{{ errorMsg.title[0]}}</div>
       </div>
 
@@ -60,12 +58,12 @@ const errorMsg = computed(() => store.getters['page/getErrorMsg']);
             id="header"
             type="text"
             class="form-input"
-           
+
         />
         <div class="errorInput" v-if="errorMsg.header">{{ errorMsg.header[0]}}</div>
       </div>
-      
-     
+
+
 
       <!-- Адрес -->
       <div class="form-group form-group--full">
@@ -83,7 +81,7 @@ const errorMsg = computed(() => store.getters['page/getErrorMsg']);
         <label for="text" class="form-label">Описание</label>
         <LoadingVue v-if="isLoading"/>
         <textarea id="text"  v-model="form.description"></textarea>
-       
+
         <div class="errorInput" v-if="errorMsg.description">{{ errorMsg.description[0]}}</div>
       </div>
 

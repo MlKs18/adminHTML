@@ -36,9 +36,10 @@ class PageController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(string $title)
     {
-        //
+        $page = Page::where(['title'=>$title])->first();
+        return new PageResource($page);
     }
 
     /**

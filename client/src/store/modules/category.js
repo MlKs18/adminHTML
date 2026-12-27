@@ -135,31 +135,29 @@ const categoryModule = {
     // Асинхронное получение категорий
     async fetchCategories({ commit }) {
       commit('setLoading', true, { root: true });
-  
+
       try {
       const response = await http.get(ROUTE_API.category);
-          
+
       commit('setItems', response.data.data);
       console.log(response.data);
       } catch (error) {
         console.error('Ошибка загрузки:', error);
-     
+
       } finally {
       commit('setLoading', false, { root: true });
       }
     },
-    
+
     async fetchCategory({ commit },id) {
       // Включаем глобальный loading через корневую мутацию
       commit('setLoading', true, { root: true });
 
       try {
         // Имитация запроса к API
-        const response = await fetch(ROUTE_API.category+"/"+id);
-        if (!response.ok) throw new Error('Network error');
-        const data = await response.json();
-        console.log(data.data);
-        commit('setItem', data.data);
+        const response = await http.get(ROUTE_API.category+"/"+id);
+
+        commit('setItem', response.data.data);
       } catch (error) {
         console.error('Ошибка загрузки:', error);
         // Можно добавить обработку ошибок (например, мутацию setError)
@@ -169,20 +167,12 @@ const categoryModule = {
       }
     },
 
-    
+
     async createCategory({ commit }, newCategory) {
       commit('setLoading', true, { root: true });
-
-
       try {
-        const response = await fetch('/api/categories', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(newCategory),
-        });
-        const created = await response.json();
-        // Можно добавить новую категорию в список без перезагрузки
-        // commit('addItem', created); // если есть мутация addItem
+        const response = await http.post(ROUTE_API.category, newCategory);
+          console.log(response.data.data)
       } finally {
         commit('setLoading', false, { root: true });
       }

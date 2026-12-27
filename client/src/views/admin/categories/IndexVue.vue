@@ -30,12 +30,13 @@ const deleteCategory = (id) => {
 
 <main class="main-content">
     <h1>categories</h1>
+    <router-link :to="{name: 'createAdminCategory'}">Create</router-link>
     <table class="main-table">
         <thead>
             <tr>
                 <th>id</th>
                 <th>title</th>
-                <th>Axtions</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -44,7 +45,7 @@ const deleteCategory = (id) => {
                 <td><LoadingVue/></td>
                 <td><LoadingVue/></td>
                 <td><LoadingVue/></td>
-                
+
               </tr>
 
             </template>
