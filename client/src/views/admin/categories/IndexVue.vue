@@ -23,6 +23,7 @@ console.log(categories.value)
 const deleteCategory = (id) => {
     store.dispatch('category/deleteItem', id);
 }
+//const create = ()
 
 </script>
 
@@ -30,13 +31,13 @@ const deleteCategory = (id) => {
 
 <main class="main-content">
     <h1>categories</h1>
-    <router-link :to="{name: 'createAdminCategory'}">Create</router-link>
+    <button>create</button>
     <table class="main-table">
         <thead>
             <tr>
                 <th>id</th>
                 <th>title</th>
-                <th>Actions</th>
+                <th>Axtions</th>
             </tr>
         </thead>
         <tbody>
@@ -45,7 +46,7 @@ const deleteCategory = (id) => {
                 <td><LoadingVue/></td>
                 <td><LoadingVue/></td>
                 <td><LoadingVue/></td>
-
+                
               </tr>
 
             </template>

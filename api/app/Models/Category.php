@@ -28,6 +28,6 @@ class Category extends Model
 
     public function image()
     {
-        return $this->morphMany(Media::class, 'imagentable');
+        return $this->morphOne(Media::class, 'imagentable');
     }
 }

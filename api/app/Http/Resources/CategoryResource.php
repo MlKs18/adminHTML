@@ -18,6 +18,7 @@ class CategoryResource extends JsonResource
             'id'=> $this->id,
             'title'=>$this->translation->title,
             'description'=>$this->translation->description,
+            'image'=>$this->image->path,
         ];
     }
 }

@@ -11,7 +11,7 @@ const store = useStore();
 const page = computed(() => store.getters['page/getCurrent']);
 store.dispatch('category/fetchCategories');
 const categories = computed(() => store.getters['category/getCategories']);
-  console.log(page.value)
+  console.log(categories.value);
 </script>
 
 <template>
@@ -43,23 +43,19 @@ const categories = computed(() => store.getters['category/getCategories']);
         <!-- Обувь -->
         <a href="#" class="category">
           <div class="category__media">
-            <span class="category__count-badge">{{category.counterProduct}} товаров</span>
-            <img :src="category.img"
+            <span class="category__count-badge">20 товаров</span>
+            <img :src="category.image"
                   :alt="category.title">
             <div class="category__name-overlay">
               <h2 class="category__name">{{category.title}}</h2>
-              <span class="category__meta">{{ category.shortDescription }}</span>
             </div>
           </div>
           <div class="category__body">
             <p class="category__desc">
               {{ category.description }}
             </p>
-            <div class="subcats">
-              <span class="subcat"
-              v-for="tag in category.tags"
-              :key="tag">{{tag}}</span>
-            </div>
+            
+              
             <div class="category__footer">
                       <span class="category__link">
                           Смотреть товары

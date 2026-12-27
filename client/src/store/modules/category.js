@@ -9,77 +9,7 @@ const categoryModule = {
     items: [],
     item: null,
     errorMsg: {},
-    categories1: [
-    {
-        id: 1,
-        img: "/src/assets/img/images.jpeg",
-        counterProduct: 128,
-        title: "Обувь",
-        shortDescription: "Кроссовки, ботинки, кеды",
-        description: "Всё для комфортной ходьбы и активного образа жизни — от беговых кроссовок до зимних ботинок.",
-        tags: ["Кроссовки", "ботинки", "кеды"],
-        link: "/"
-    },
-    {
-        id: 2,
-        img: "/src/assets/img/images1.jpeg",
-        counterProduct: 128,
-        title: "Обувь",
-        shortDescription: "Кроссовки, ботинки, кеды",
-        description: "Всё для комфортной ходьбы и активного образа жизни — от беговых кроссовок до зимних ботинок.",
-        tags: ["Кроссовки", "ботинки", "кеды"],
-        link: "/"
-    },
-    {
-        id: 3,
-        img: "/src/assets/img/images2.jpeg",
-        counterProduct: 128,
-        title: "Всё для комфортной ходьбы и активного образа жизни ",
-        shortDescription: "Кроссовки, ботинки, кеды",
-        description: "Всё для комфортной ходьбы и активного образа жизни — от беговых кроссовок до зимних ботинок.",
-        tags: ["Кроссовки", "ботинки", "кеды"],
-        link: "/"
-    },
-    {
-        id: 4,
-        img: "/src/assets/img/images3.jpeg",
-        counterProduct: 128,
-        title: "Обувь",
-        shortDescription: "Кроссовки, ботинки, кеды",
-        description: "Всё для комфортной ходьбы и активного образа жизни — от беговых кроссовок до зимних ботинок.",
-        tags: ["Кроссовки", "ботинки", "кеды"],
-        link: "/"
-    },
-    {
-        id: 5,
-        img: "/src/assets/img/images4.jpeg",
-        counterProduct: 128,
-        title: "Обувь",
-        shortDescription: "Кроссовки, ботинки, кеды",
-        description: "Всё для комфортной ходьбы и активного образа жизни — от беговых кроссовок до зимних ботинок.",
-        tags: ["Кроссовки", "ботинки", "кеды"],
-        link: "/"
-    },
-    {
-        id: 6,
-        img: "/src/assets/img/images5.jpeg",
-        counterProduct: 128,
-        title: "Обувь",
-        shortDescription: "Кроссовки, ботинки, кеды",
-        description: "Всё для комфортной ходьбы и активного образа жизни — от беговых кроссовок до зимних ботинок.",
-        tags: ["Кроссовки", "ботинки", "кеды"],
-        link: "/"
-    },
-    {
-        id: 7,
-        img: "/src/assets/img/images6.jpeg",
-        title: "Обувь",
-        shortDescription: "Кроссовки, ботинки, кеды",
-        description: "Всё для комфортной ходьбы и активного образа жизни — от беговых кроссовок до зимних ботинок.",
-        tags: ["Кроссовки", "ботинки", "кеды"],
-        link: "/"
-    },
-]
+ 
 
   }),
 
@@ -107,7 +37,10 @@ const categoryModule = {
     },
     setErrorMsg(state, data) {
     state.errorMsg = data;
-  }
+    },
+    setCategories(state,data) {
+      state.categories = data;
+    }
 
     // можно добавить другие мутации
   },
@@ -139,8 +72,8 @@ const categoryModule = {
       try {
       const response = await http.get(ROUTE_API.category);
 
-      commit('setItems', response.data.data);
-      console.log(response.data);
+      commit('setCategories', response.data.data);
+      //console.log(response.data);
       } catch (error) {
         console.error('Ошибка загрузки:', error);
 
@@ -156,8 +89,8 @@ const categoryModule = {
       try {
         // Имитация запроса к API
         const response = await http.get(ROUTE_API.category+"/"+id);
-
-        commit('setItem', response.data.data);
+        console.log(response.data);
+        commit('setCategories', response.data.data);
       } catch (error) {
         console.error('Ошибка загрузки:', error);
         // Можно добавить обработку ошибок (например, мутацию setError)

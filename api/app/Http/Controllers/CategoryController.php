@@ -13,6 +13,7 @@ use Illuminate\Validation\Rules\File;
 use Intervention\Image\ImageManager;
 use Intervention\Image\Drivers\Gd\Driver;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
+use App\Http\Services\CategoryService;
 
 class CategoryController extends Controller
 {
