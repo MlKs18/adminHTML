@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 
 class CategoryResource extends JsonResource
 {
@@ -18,7 +19,7 @@ class CategoryResource extends JsonResource
             'id'=> $this->id,
             'title'=>$this->translation->title,
             'description'=>$this->translation->description,
-            'image'=>$this->image->path,
+            'image'=>Storage::url($this->image->path)
         ];
     }
 }

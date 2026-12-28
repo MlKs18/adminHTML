@@ -5,6 +5,7 @@ import http from '@/plugins/axios';
 const mandatoryRequestsWhenChangingLanguage =  async (dispatch)=>{
   await dispatch('page/fetchPages', null, { root: true })
   await dispatch('page/setCurrentPage', null, { root: true })
+  await dispatch('category/fetchCategories', null, { root: true })
 }
 const localeModule = {
   namespaced: true,

@@ -9,8 +9,7 @@ const store = useStore();
 const router = useRouter();
 store.dispatch('category/fetchCategory',router.currentRoute.value.params.id);
 const category = computed(() => store.getters['category/getItem']);
-//const user = users.find(item => item.id == router.currentRoute.value.params.id);
-console.log(category.value);
+const currentLocale = computed(() => store.getters['locale/getCurrentLocale']);
 const form = ref( {
   title:"",
   description: "",
@@ -18,10 +17,10 @@ const form = ref( {
 const isLoading = computed(() => store.getters['isLoading']);
 const editCategory = () => {
   store.dispatch("category/editCategory",{
-    id: router.currentRoute.value.params.id, 
+    id: router.currentRoute.value.params.id,
     dataForm:form.value});
 }
-const errorMsg = computed(() => store.getters['category/getErrorMsg']); 
+const errorMsg = computed(() => store.getters['category/getErrorMsg']);
 
 
 watch(
@@ -32,7 +31,6 @@ watch(
         form.value.title = newVal.title;
         form.value.description = newVal.description;
        console.log(form)
-
       }
 
     },
@@ -40,6 +38,9 @@ watch(
 );
 
 
+watch(currentLocale, (val) => {
+  store.dispatch('category/fetchCategory',router.currentRoute.value.params.id);
+})
 </script>
 <template>
   <div
@@ -53,7 +54,7 @@ watch(
       <div class="form-group form-group--avatar">
         <label class="form-label">Аватар</label>
         <div class="avatar">
-          <div v-if="true" class="avatar__placeholder">
+          <div v-if="!category.image" class="avatar__placeholder">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5" />
               <path
@@ -65,7 +66,7 @@ watch(
             </svg>
           </div>
           <!-- Если аватар есть — картинка -->
-          <img v-else :src="'category.avatar'" alt="Аватар" class="avatar__img" />
+          <img v-else :src="category.image" alt="Аватар" class="avatar__img" />
 
           <div class="avatar__actions">
             <label class="btn btn--ghost">
@@ -89,7 +90,7 @@ watch(
             class="form-input"
             placeholder="category"
         />
-       
+
         <div class="errorInput" v-if="errorMsg.title">{{ errorMsg.title[0]}}</div>
       </div>
 
@@ -97,13 +98,13 @@ watch(
         <label for="text" class="form-label">Описание</label>
         <LoadingVue v-if="isLoading"/>
         <textarea id="text"  v-model="form.description"></textarea>
-       
+
         <div class="errorInput" v-if="errorMsg.description">{{ errorMsg.description[0]}}</div>
       </div>
-      
-      
 
-      
+
+
+
 
       <!-- Кнопки -->
       <div class="edit-user__actions">

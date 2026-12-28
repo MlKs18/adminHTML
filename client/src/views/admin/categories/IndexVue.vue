@@ -5,6 +5,7 @@ import { useRouter } from 'vue-router';
 import { PRIVATE_ROUTS_VALUE } from '@/enums';
 import { useStore } from 'vuex';
 import LoadingVue from "@/components/LoadingVue.vue";
+import BeautiBtnLink from "@/components/icons/BeautiBtnLink.vue";
 const store = useStore();
 const router = useRouter();
 
@@ -17,7 +18,7 @@ const goToEdit = (id) => {
 onMounted(() => {
   store.dispatch('category/fetchCategories')
 });
-const categories = computed(() => store.getters['category/getItems']);
+const categories = computed(() => store.getters['category/getCategories']);
 const isLoading = computed(() => store.getters['isLoading']);
 console.log(categories.value)
 const deleteCategory = (id) => {
@@ -31,7 +32,8 @@ const deleteCategory = (id) => {
 
 <main class="main-content">
     <h1>categories</h1>
-    <button>create</button>
+<!--  <router-link :to="{name: 'createAdminCategory'}" class="create-btn"> Create</router-link>-->
+  <BeautiBtnLink :title="'Create'" :route="{name: 'createAdminCategory'}" />
     <table class="main-table">
         <thead>
             <tr>
@@ -46,7 +48,7 @@ const deleteCategory = (id) => {
                 <td><LoadingVue/></td>
                 <td><LoadingVue/></td>
                 <td><LoadingVue/></td>
-                
+
               </tr>
 
             </template>
@@ -78,6 +80,10 @@ const deleteCategory = (id) => {
     h1 {
         margin-bottom: 30px;
     }
+
+  .main-table {
+    margin-top: 25px;
+  }
 
     .btn-wrapper {
         width: 180px;

@@ -6,19 +6,15 @@ const categoryModule = {
 
   state: () => ({
     categories: [],
-    items: [],
     item: null,
     errorMsg: {},
- 
+
 
   }),
 
   getters: {
      getItem(state) {
       return state.item;
-    },
-    getItems(state) {
-      return state.items;
     },
     getErrorMsg(state) {
       return state.errorMsg
@@ -31,9 +27,6 @@ const categoryModule = {
   mutations: {
     setItem(state, item) {
       state.item = item;
-    },
-    setItems(state, items) {
-      state.items = items;
     },
     setErrorMsg(state, data) {
     state.errorMsg = data;
@@ -57,7 +50,7 @@ const categoryModule = {
           headers: { 'Content-Type': 'application/json' },
         });
         const items = state.items.filter(item => item.id !== id);
-        commit('setItems', items);
+        commit('setCategories', items);
       } catch (error) {
         console.error('Ошибка загрузки:', error);
       } finally {
@@ -90,7 +83,7 @@ const categoryModule = {
         // Имитация запроса к API
         const response = await http.get(ROUTE_API.category+"/"+id);
         console.log(response.data);
-        commit('setCategories', response.data.data);
+        commit('setItem', response.data.data);
       } catch (error) {
         console.error('Ошибка загрузки:', error);
         // Можно добавить обработку ошибок (например, мутацию setError)

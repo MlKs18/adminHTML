@@ -19,6 +19,7 @@ class CategoryController extends Controller
 {
     public function index()
     {
+//        Storage::disk('public')->delete();
         $categories=Category::get();
         return CategoryResource::collection($categories);
     }
@@ -57,33 +58,9 @@ class CategoryController extends Controller
 
         // 5. Сохраняем в хранилище. Метод save() у объекта EncodedImage запишет файл
         Storage::disk('local')->put($path, $encoded->toString(), 'public');
+        $data['image']=$path;
 
-        $category = Category::create();
-        foreach (LaravelLocalization::getSupportedLocales() as $key => $value) {
-            if($key==app()->getLocale()){
-                $category->translation()->create([
-                    'title'       => $data['title'],
-                    'description' => $data['description'],
-                    'locale' => app()->getLocale()
-                ]);
-            } else {
-                $category->translation()->create([
-                    'title'       => '',
-                    'description' => '',
-                    'locale' => $key
-                ]);
-            }
-        }
-
-        $category->translation()->create([
-            'title'       => $data['title'],
-            'description' => $data['description'],
-            'locale' => ''
-        ]);
-
-        $category->image()->create([
-            'path' => $path,
-        ]);
+        $category = CategoryService::create($data);
 
         return new CategoryResource($category);
     }
