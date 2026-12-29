@@ -1,6 +1,6 @@
 <script setup>
 import axios from 'axios';
-import { ref, onMounted, computed, watch } from 'vue';
+import { ref, onMounted, computed, watch, onBeforeUnmount } from 'vue';
 import { useRouter } from 'vue-router';
 import { PRIVATE_ROUTS_VALUE } from '@/enums';
 import { useStore } from 'vuex';
@@ -14,11 +14,24 @@ const form = ref( {
   title:"",
   description: "",
 })
+
+const formImg = ref( {
+  image: null,
+})
 const isLoading = computed(() => store.getters['isLoading']);
 const editCategory = () => {
   store.dispatch("category/editCategory",{
     id: router.currentRoute.value.params.id,
     dataForm:form.value});
+}
+const editImg = (evt) => {
+  formImg.value.image = evt.target.files[0] || null
+   const fd = new FormData()
+  if (formImg.value.image instanceof File) {
+    fd.append('image', formImg.value.image, formImg.value.image.name)
+  }
+  store.dispatch('category/changeImg', router.currentRoute.value.params.id, fd );
+   store.dispatch('category/fetchCategories');
 }
 const errorMsg = computed(() => store.getters['category/getErrorMsg']);
 
@@ -36,6 +49,27 @@ watch(
     },
     {deep: true}
 );
+
+watch(
+    () => formImg.value.image,
+    (file) => {
+      if (previewUrl.value.startsWith('blob:')) {
+        URL.revokeObjectURL(previewUrl.value)
+      }
+
+      if (file instanceof File) {
+        previewUrl.value = URL.createObjectURL(file)
+      } else {
+        previewUrl.value = ''
+      }
+    }
+)
+
+onBeforeUnmount(() => {
+  if (previewUrl.value.startsWith('blob:')) {
+    URL.revokeObjectURL(previewUrl.value)
+  }
+})
 
 
 watch(currentLocale, (val) => {
@@ -71,7 +105,7 @@ watch(currentLocale, (val) => {
           <div class="avatar__actions">
             <label class="btn btn--ghost">
               Загрузить
-              <input type="file" accept="image/*" hidden />
+              <input type="file" accept="image/*" hidden @input.prevent="editImg" />
             </label>
             <button type="button" class="btn btn--danger">Удалить</button>
           </div>

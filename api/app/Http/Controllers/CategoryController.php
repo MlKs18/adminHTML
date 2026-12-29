@@ -8,18 +8,17 @@ use App\Http\Resources\CategoryResource;
 
 use Illuminate\Support\Facades\Image;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\File;
-use Intervention\Image\ImageManager;
-use Intervention\Image\Drivers\Gd\Driver;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 use App\Http\Services\CategoryService;
+use App\Http\Services\MediaService;
+
 
 class CategoryController extends Controller
 {
     public function index()
     {
-//        Storage::disk('public')->delete();
+
         $categories=Category::get();
         return CategoryResource::collection($categories);
     }
@@ -39,38 +38,35 @@ class CategoryController extends Controller
         ]);
 
         $image = $request->file('image');
-        $ext   = strtolower($image->getClientOriginalExtension());
+        $data['image']=MediaService::uploud($image, Category::STORAGE_DIR);
 
-        // Генерируем безопасное имя файла с помощью UUID
-        $fileName = Str::uuid() . '.' . $ext;
-        $path     = 'images/categories/' . $fileName;
-
-        // 1. Создаем менеджер с нужным драйвером (в v4 используется статический метод usingDriver)
-        $manager = ImageManager::usingDriver(Driver::class);
-
-        // 2. Декодируем файл. Вместо read() используем decode() или decodePath()
-        $img = $manager->decodePath($image->getRealPath())
-            // 3. Масштабируем, сохраняя пропорции (scale() работает и в v4)
-            ->scale(width: 120, height: 120);
-
-        // 4. Кодируем в нужный формат. Универсальный способ — encodeByExtension()
-        $encoded = $img->encodeUsingFileExtension($ext, quality: 90);
-
-        // 5. Сохраняем в хранилище. Метод save() у объекта EncodedImage запишет файл
-        Storage::disk('local')->put($path, $encoded->toString(), 'public');
-        $data['image']=$path;
 
         $category = CategoryService::create($data);
 
         return new CategoryResource($category);
     }
+
+    public function changeImg(Request $request, string $id)
+    {
+
+        return $request->all();
+        $data = $request->validate([
+            'image'       => ['required', File::image()],
+        ]);
+        $category = Category::find($id);
+        Storage::disk('public')->delete($category->image()->path);
+        $image = $request->file('image');
+        $data['image']=MediaService::uploud($image, Category::STORAGE_DIR);
+        return new CategoryResource($category);
+    }
+
+
+
     public function update(Request $request, string $id)
     {
         $data = $request->validate([
                 'title' => [ 'string', 'min:2'],
                 'description' => [ 'required','string'],
-
-
             ]);
         $category=Category::find($id);
         $category->update([
@@ -85,7 +81,8 @@ class CategoryController extends Controller
      */
     public function destroy(string $id)
     {
-          $category=Category::find($id);
+        $category=Category::find($id);
+        Storage::disk('public')->delete($category->image()->path);
          $category->delete();
          return response()->json(["msg"=>"Запись удалена успешно"]);
 

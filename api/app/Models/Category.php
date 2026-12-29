@@ -11,6 +11,8 @@ class Category extends Model
 {
     use HasFactory;
 
+    const STORAGE_DIR = 'images/categories/';
+
    public function translations()
     {
         return $this->hasMany(CategoryTranslation::class);

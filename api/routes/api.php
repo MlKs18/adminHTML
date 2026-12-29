@@ -31,6 +31,7 @@ Route::prefix("category")-> group(function () {
     Route::post('/', [\App\Http\Controllers\CategoryController::class, 'store']);
     Route::put('/{id}', [\App\Http\Controllers\CategoryController::class, 'update']);
     Route::delete('/{id}', [\App\Http\Controllers\CategoryController::class, 'destroy']);
+    Route::post('/change-img/{id}', [\App\Http\Controllers\CategoryController::class, 'changeImg']);
 });
 
 Route::prefix("product")-> group(function () {

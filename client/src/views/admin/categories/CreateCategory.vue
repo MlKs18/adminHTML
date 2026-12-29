@@ -2,7 +2,11 @@
 import {ref, computed, watch, onBeforeUnmount} from 'vue';
 import { useStore } from 'vuex';
 import LoadingVue from "@/components/LoadingVue.vue";
+import { useRouter } from 'vue-router';
+
 const store = useStore();
+const router = useRouter();
+
 
 const form = ref( {
   title:"",
@@ -28,6 +32,8 @@ const createCategory = () => {
     fd.append('image', form.value.image, form.value.image.name)
   }
   store.dispatch('category/createCategory', fd)
+   store.dispatch('category/fetchCategories');
+   router.push({ name: 'adminCategories', params: { } });
 }
 
 watch(
@@ -56,9 +62,10 @@ onBeforeUnmount(() => {
 <template>
   <div  class="edit-user">
     <h1 class="edit-user__title">Создание категории</h1>
-
+    
 
     <form class="edit-user__form" @submit.prevent ="createCategory">
+
       <!-- Аватар -->
       <div class="form-group form-group--avatar">
         <label class="form-label">Аватар</label>

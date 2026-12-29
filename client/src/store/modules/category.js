@@ -39,6 +39,8 @@ const categoryModule = {
   },
 
   actions: {
+
+
      async deleteItem({state, commit }, id) {
 
       commit('setLoading', true, { root: true });
@@ -51,6 +53,20 @@ const categoryModule = {
         });
         const items = state.items.filter(item => item.id !== id);
         commit('setCategories', items);
+      } catch (error) {
+        console.error('Ошибка загрузки:', error);
+      } finally {
+        commit('setLoading', false, { root: true });
+      }
+    },
+
+    async changeImg({state, commit }, id,  data) {
+
+      commit('setLoading', true, { root: true });
+
+      try {
+        const response = await http.post(`${ROUTE_API.category}/change-img/${id}`, data);
+        commit('setItem', response.data.data);
       } catch (error) {
         console.error('Ошибка загрузки:', error);
       } finally {
@@ -98,7 +114,7 @@ const categoryModule = {
       commit('setLoading', true, { root: true });
       try {
         const response = await http.post(ROUTE_API.category, newCategory);
-          console.log(response.data.data)
+           commit('setItem', response.data.data);
       } finally {
         commit('setLoading', false, { root: true });
       }
