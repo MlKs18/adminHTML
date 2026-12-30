@@ -60,12 +60,16 @@ const categoryModule = {
       }
     },
 
-    async changeImg({state, commit }, id,  data) {
-
+    async changeImg({state, commit }, data) {
+        console.log(data)
       commit('setLoading', true, { root: true });
 
       try {
-        const response = await http.post(`${ROUTE_API.category}/change-img/${id}`, data);
+          const fd = new FormData()
+          if (data.image instanceof File) {
+              fd.append('image', data.image, data.image.name)
+          }
+        const response = await http.post(`${ROUTE_API.category}/change-img/${data.id}`, fd);
         commit('setItem', response.data.data);
       } catch (error) {
         console.error('Ошибка загрузки:', error);

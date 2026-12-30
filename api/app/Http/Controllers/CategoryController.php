@@ -49,14 +49,15 @@ class CategoryController extends Controller
     public function changeImg(Request $request, string $id)
     {
 
-        return $request->all();
+//        return $request->all();
         $data = $request->validate([
             'image'       => ['required', File::image()],
         ]);
         $category = Category::find($id);
-        Storage::disk('public')->delete($category->image()->path);
+        Storage::disk('public')->delete($category->image->path);
         $image = $request->file('image');
         $data['image']=MediaService::uploud($image, Category::STORAGE_DIR);
+        $category->image()->update(['path'=>$data['image']]);
         return new CategoryResource($category);
     }
 

@@ -11,11 +11,16 @@ store.dispatch('category/fetchCategory',router.currentRoute.value.params.id);
 const category = computed(() => store.getters['category/getItem']);
 const currentLocale = computed(() => store.getters['locale/getCurrentLocale']);
 const form = ref( {
+  id: null,
   title:"",
   description: "",
 })
 
+const previewUrl = ref("")
+
+const PLACEHOLDER = '/src/assets/img/no-img.png'
 const formImg = ref( {
+  id: null,
   image: null,
 })
 const isLoading = computed(() => store.getters['isLoading']);
@@ -25,13 +30,13 @@ const editCategory = () => {
     dataForm:form.value});
 }
 const editImg = (evt) => {
-  formImg.value.image = evt.target.files[0] || null
-   const fd = new FormData()
-  if (formImg.value.image instanceof File) {
-    fd.append('image', formImg.value.image, formImg.value.image.name)
+  // console.log(evt.target.files[0])
+  formImg.value.image = evt.target.files[0]
+
+  if(formImg.value.image) {
+    store.dispatch('category/changeImg', formImg.value);
   }
-  store.dispatch('category/changeImg', router.currentRoute.value.params.id, fd );
-   store.dispatch('category/fetchCategories');
+  //  store.dispatch('category/fetchCategories');
 }
 const errorMsg = computed(() => store.getters['category/getErrorMsg']);
 
@@ -39,13 +44,13 @@ const errorMsg = computed(() => store.getters['category/getErrorMsg']);
 watch(
     () => category.value,
     (newVal, oldVal) => {
-      console.log(newVal, oldVal)
       if (newVal ) {
+        form.value.id = newVal.id;
+        formImg.value.id = newVal.id;
         form.value.title = newVal.title;
         form.value.description = newVal.description;
-       console.log(form)
+        // previewUrl.value = newVal.image
       }
-
     },
     {deep: true}
 );
@@ -88,19 +93,7 @@ watch(currentLocale, (val) => {
       <div class="form-group form-group--avatar">
         <label class="form-label">Аватар</label>
         <div class="avatar">
-          <div v-if="!category.image" class="avatar__placeholder">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5" />
-              <path
-                  d="M4 20c0-3.314 3.582-6 8-6s8 2.686 8 6"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-              />
-            </svg>
-          </div>
-          <!-- Если аватар есть — картинка -->
-          <img v-else :src="category.image" alt="Аватар" class="avatar__img" />
+          <img :src="previewUrl || PLACEHOLDER" alt="Аватар" class="avatar__img" />
 
           <div class="avatar__actions">
             <label class="btn btn--ghost">
